@@ -15,7 +15,6 @@
 <dd>
 
 Lists accounts that the user can access.
-
 </dd>
 </dl>
 </dd>
@@ -85,7 +84,6 @@ await client.accounts.accountServiceListAccounts({
 <dd>
 
 Returns an account.
-
 </dd>
 </dl>
 </dd>
@@ -148,7 +146,6 @@ await client.accounts.accountServiceGetAccount("ID");
 <dd>
 
 Updates an account.
-
 </dd>
 </dl>
 </dd>
@@ -243,7 +240,6 @@ await client.accounts.accountServiceUpdateAccount("ID", {
 <dd>
 
 List regions availble to an account. You can <a href='#WorkspaceService_CreateWorkspace'>create workspaces</a> in available regions.
-
 </dd>
 </dl>
 </dd>
@@ -306,7 +302,6 @@ await client.accounts.accountServiceListRegions("accountID");
 <dd>
 
 List resources under a given resource.
-
 </dd>
 </dl>
 </dd>
@@ -381,7 +376,6 @@ await client.accounts.accountServiceListResources({
 <dd>
 
 Gets public encryption keys for the specified account.
-
 </dd>
 </dl>
 </dd>
@@ -444,7 +438,6 @@ await client.pipelines.accountServiceListPipelineEncryptionKeys("accountID");
 <dd>
 
 Creates a PGP encryption key to use in a pipeline.
-
 </dd>
 </dl>
 </dd>
@@ -522,7 +515,6 @@ await client.pipelines.accountServiceCreatePipelineEncryptionKey("accountID", {
 <dd>
 
 Gets the specified public encryption key.
-
 </dd>
 </dl>
 </dd>
@@ -593,7 +585,6 @@ await client.pipelines.accountServiceGetPipelineEncryptionKey("accountID", "ID")
 <dd>
 
 Deletes the encryption key pair for the specified pipeline.
-
 </dd>
 </dl>
 </dd>
@@ -664,7 +655,6 @@ await client.pipelines.accountServiceDeletePipelineEncryptionKey("accountID", "I
 <dd>
 
 Rotates the encryption key pair for the specified pipeline.
-
 </dd>
 </dl>
 </dd>
@@ -750,7 +740,6 @@ await client.pipelines.accountServiceRotatePipelineEncryptionKey("accountID", "I
 <dd>
 
 Lists the pipelines you can access.
-
 </dd>
 </dl>
 </dd>
@@ -821,7 +810,6 @@ await client.pipelines.pipelineServiceListPipelines({
 <dd>
 
 Creates a pipeline.
-
 </dd>
 </dl>
 </dd>
@@ -1361,7 +1349,6 @@ await client.pipelines.pipelineServiceCreatePipeline({
 <dd>
 
 Returns the specified pipeline.
-
 </dd>
 </dl>
 </dd>
@@ -1424,7 +1411,6 @@ await client.pipelines.pipelineServiceGetPipeline("ID");
 <dd>
 
 Deletes the specified pipeline and the entities it contains.
-
 </dd>
 </dl>
 </dd>
@@ -1487,7 +1473,6 @@ await client.pipelines.pipelineServiceDeletePipeline("ID");
 <dd>
 
 Runs the specified pipeline.
-
 </dd>
 </dl>
 </dd>
@@ -1561,7 +1546,6 @@ await client.pipelines.pipelineServiceRunPipeline("ID", {
 <dd>
 
 Stops the specified pipeline run.
-
 </dd>
 </dl>
 </dd>
@@ -1643,7 +1627,6 @@ await client.pipelines.pipelineServiceStopPipelineRun("ID", "runID", {
 <dd>
 
 Lists runs of the specified pipeline.
-
 </dd>
 </dl>
 </dd>
@@ -1718,7 +1701,6 @@ await client.pipelines.pipelineServiceListPipelineRuns("pipelineID", {
 <dd>
 
 Returns the specified pipeline run.
-
 </dd>
 </dl>
 </dd>
@@ -1791,7 +1773,6 @@ await client.pipelines.pipelineServiceGetPipelineRun("pipelineID", "ID");
 <dd>
 
 Lists audit events that match query parameters.
-
 </dd>
 </dl>
 </dd>
@@ -2024,7 +2005,6 @@ await client.tokenExchange.authenticationServiceGetStsToken({
 <dd>
 
 Lists STS configurations for given account
-
 </dd>
 </dl>
 </dd>
@@ -2092,7 +2072,6 @@ await client.tokenExchange.tokenExchangeServiceListStsConfigs({
 <dd>
 
 Creates a new STS configuration
-
 </dd>
 </dl>
 </dd>
@@ -2157,7 +2136,6 @@ await client.tokenExchange.tokenExchangeServiceCreateStsConfig({
 <dd>
 
 Fetches an STS configuration by ID
-
 </dd>
 </dl>
 </dd>
@@ -2220,7 +2198,6 @@ await client.tokenExchange.tokenExchangeServiceGetStsConfig("ID");
 <dd>
 
 Updates an existing STS configuration
-
 </dd>
 </dl>
 </dd>
@@ -2291,7 +2268,6 @@ await client.tokenExchange.tokenExchangeServiceUpdateStsConfig("ID");
 <dd>
 
 Deletes an STS configuration
-
 </dd>
 </dl>
 </dd>
@@ -2356,7 +2332,6 @@ await client.tokenExchange.tokenExchangeServiceDeleteStsConfig("ID");
 <dd>
 
 Lists the base data types supported in vault schema.
-
 </dd>
 </dl>
 </dd>
@@ -2411,7 +2386,6 @@ await client.dataTypes.baseDataTypeServiceListBaseDataTypes();
 <dd>
 
 Returns availble Skyflow Data Types.
-
 </dd>
 </dl>
 </dd>
@@ -2482,7 +2456,6 @@ await client.dataTypes.fieldTemplateServiceListFieldTemplates({
 <dd>
 
 Returns the specified Skyflow Data Type.
-
 </dd>
 </dl>
 </dd>
@@ -2547,7 +2520,6 @@ await client.dataTypes.fieldTemplateServiceGetFieldTemplate("ID");
 <dd>
 
 Gets details of cloud providers for key management workflows.
-
 </dd>
 </dl>
 </dd>
@@ -2612,7 +2584,6 @@ await client.keyManagement.objectVaultServiceGetCloudProviderDetails({
 <dd>
 
 Gets parameters to import an external master key into a workspace.
-
 </dd>
 </dl>
 </dd>
@@ -2678,7 +2649,6 @@ await client.keyManagement.objectVaultServiceGetMasterKeyImportParams({
 <dd>
 
 Imports external master key ciphertext into a workspace.
-
 </dd>
 </dl>
 </dd>
@@ -2749,7 +2719,6 @@ await client.keyManagement.objectVaultServiceImportMasterKey({
 <dd>
 
 Gets metadata associated with a vault's master key.
-
 </dd>
 </dl>
 </dd>
@@ -2822,7 +2791,6 @@ await client.keyManagement.objectVaultServiceGetMasterKeyMetadata("vaultID", {
 <dd>
 
 Rotates a vault's master key.
-
 </dd>
 </dl>
 </dd>
@@ -2916,7 +2884,6 @@ await client.keyManagement.objectVaultServiceRotateMasterKey("vaultID", {
 <dd>
 
 Retrieve all available Detect configurations.
-
 </dd>
 </dl>
 </dd>
@@ -2981,7 +2948,6 @@ await client.detectConfigurations.listDetectConfigurations({
 <dd>
 
 Create a new configuration to manage tokenization, transformations, regex filters, entity-to-column mappings, and more.
-
 </dd>
 </dl>
 </dd>
@@ -3081,7 +3047,6 @@ await client.detectConfigurations.createDetectConfiguration({
 <dd>
 
 Retrieve a configuration by its unique identifier.
-
 </dd>
 </dl>
 </dd>
@@ -3144,7 +3109,6 @@ await client.detectConfigurations.getDetectConfiguration("f4b3b3b33b3b3b3b3b3b3b
 <dd>
 
 Update an existing Detect configuration. Fields omitted in the request body are removed from the configuration.
-
 </dd>
 </dl>
 </dd>
@@ -3213,7 +3177,7 @@ await client.detectConfigurations.updateDetectConfiguration("f4b3b3b33b3b3b3b3b3
 </dl>
 </details>
 
-<details><summary><code>client.detectConfigurations.<a href="/src/api/resources/detectConfigurations/client/Client.ts">deleteDetectConfiguration</a>(configurationId) -> Record<string, unknown></code></summary>
+<details><summary><code>client.detectConfigurations.<a href="/src/api/resources/detectConfigurations/client/Client.ts">deleteDetectConfiguration</a>(configurationId) -> Record&lt;string, unknown&gt;</code></summary>
 <dl>
 <dd>
 
@@ -3226,7 +3190,6 @@ await client.detectConfigurations.updateDetectConfiguration("f4b3b3b33b3b3b3b3b3
 <dd>
 
 Delete a configuration
-
 </dd>
 </dl>
 </dd>
@@ -3291,7 +3254,6 @@ await client.detectConfigurations.deleteDetectConfiguration("f4b3b3b33b3b3b3b3b3
 <dd>
 
 Returns the specified function configuration.
-
 </dd>
 </dl>
 </dd>
@@ -3346,7 +3308,6 @@ await client.functions.functionServiceGetFunctionConfig();
 <dd>
 
 Returns all function deployments in the account.
-
 </dd>
 </dl>
 </dd>
@@ -3417,7 +3378,6 @@ await client.functions.functionServiceListFunctionDeployment({
 <dd>
 
 Creates a new deployment.
-
 </dd>
 </dl>
 </dd>
@@ -3487,7 +3447,6 @@ await client.functions.functionServiceCreateFunctionDeployment({
 <dd>
 
 Returns the specified function deployment.
-
 </dd>
 </dl>
 </dd>
@@ -3560,7 +3519,6 @@ await client.functions.functionServiceGetFunctionDeployment("ID", {
 <dd>
 
 Updates the specified function deployment.
-
 </dd>
 </dl>
 </dd>
@@ -3637,7 +3595,6 @@ await client.functions.functionServiceUpdateFunctionDeployment("ID", {
 <dd>
 
 Deletes the specified function deployment.
-
 </dd>
 </dl>
 </dd>
@@ -3700,7 +3657,6 @@ await client.functions.functionServiceDeleteFunctionDeployment("ID");
 <dd>
 
 Return function deployment logs.
-
 </dd>
 </dl>
 </dd>
@@ -3775,7 +3731,6 @@ await client.functions.functionServiceGetFunctionDeploymentLogs("ID", {
 <dd>
 
 Returns all function environments in the account.
-
 </dd>
 </dl>
 </dd>
@@ -3844,7 +3799,6 @@ await client.functions.functionServiceListFunctionEnvironment({
 <dd>
 
 Creates a new environment.
-
 </dd>
 </dl>
 </dd>
@@ -3928,7 +3882,6 @@ await client.functions.functionServiceCreateFunctionEnvironment({
 <dd>
 
 Returns the specified function environment.
-
 </dd>
 </dl>
 </dd>
@@ -3991,7 +3944,6 @@ await client.functions.functionServiceGetFunctionEnvironment("ID");
 <dd>
 
 Updates the specified function environment.
-
 </dd>
 </dl>
 </dd>
@@ -4083,7 +4035,6 @@ await client.functions.functionServiceUpdateFunctionEnvironment("ID", {
 <dd>
 
 Deletes the specified function environment.
-
 </dd>
 </dl>
 </dd>
@@ -4146,7 +4097,6 @@ await client.functions.functionServiceDeleteFunctionEnvironment("ID");
 <dd>
 
 Updates the specified function environment variable.
-
 </dd>
 </dl>
 </dd>
@@ -4221,7 +4171,6 @@ await client.functions.functionServiceUpdateFunctionEnvironmentVariable("ID", {
 <dd>
 
 Deletes the specified function environment variable.
-
 </dd>
 </dl>
 </dd>
@@ -4294,7 +4243,6 @@ await client.functions.functionServiceDeleteFunctionEnvironmentVariable("ID", {
 <dd>
 
 Returns all function tags for all accounts.
-
 </dd>
 </dl>
 </dd>
@@ -4366,7 +4314,6 @@ await client.functions.functionServiceListAllFunctionTags({
 <dd>
 
 Updates the specified function tag.
-
 </dd>
 </dl>
 </dd>
@@ -4433,7 +4380,6 @@ await client.functions.functionServiceUpdateFunctionTag({
 <dd>
 
 Returns all functions in the account.
-
 </dd>
 </dl>
 </dd>
@@ -4501,7 +4447,6 @@ await client.functions.functionServiceListFunction({
 <dd>
 
 Creates a new function. Requires the <code>INTEROP</code> role.
-
 </dd>
 </dl>
 </dd>
@@ -4660,7 +4605,6 @@ await client.functions.functionServiceCreateFunction({
 <dd>
 
 Returns the specified function.
-
 </dd>
 </dl>
 </dd>
@@ -4723,7 +4667,6 @@ await client.functions.functionServiceGetFunction("ID");
 <dd>
 
 Updates the specified function.
-
 </dd>
 </dl>
 </dd>
@@ -4890,7 +4833,6 @@ await client.functions.functionServiceUpdateFunction("ID", {
 <dd>
 
 Deletes the specified function.
-
 </dd>
 </dl>
 </dd>
@@ -4953,7 +4895,6 @@ await client.functions.functionServiceDeleteFunction("ID");
 <dd>
 
 Returns all tags for the specified function.
-
 </dd>
 </dl>
 </dd>
@@ -5030,7 +4971,6 @@ await client.functions.functionServiceListVersionTags("ID", {
 <dd>
 
 Returns the specified function tag.
-
 </dd>
 </dl>
 </dd>
@@ -5113,7 +5053,6 @@ await client.functions.functionServiceGetVersionTag("ID", "versionTag", {
 <dd>
 
 List inbound connections for the specified vault.
-
 </dd>
 </dl>
 </dd>
@@ -5181,7 +5120,6 @@ await client.connections.integrationServiceListInboundIntegration({
 <dd>
 
 Creates an inbound connection.
-
 </dd>
 </dl>
 </dd>
@@ -6452,7 +6390,6 @@ await client.connections.integrationServiceCreateInboundIntegration({
 <dd>
 
 Returns the specified inbound connection.
-
 </dd>
 </dl>
 </dd>
@@ -6515,7 +6452,6 @@ await client.connections.integrationServiceGetInboundIntegration("ID");
 <dd>
 
 Updates the specified inbound connection.
-
 </dd>
 </dl>
 </dd>
@@ -7794,7 +7730,6 @@ await client.connections.integrationServiceUpdateInboundIntegration("ID", {
 <dd>
 
 Deletes the specified inbound connection.
-
 </dd>
 </dl>
 </dd>
@@ -7857,7 +7792,6 @@ await client.connections.integrationServiceDeleteInboundIntegration("ID");
 <dd>
 
 Identifies which secrets are set for a connection. Secret values are redacted. Returns 404 if no secrets are found.
-
 </dd>
 </dl>
 </dd>
@@ -7920,7 +7854,6 @@ await client.connections.getSecrets("c3ec3e65-286d-4248-8bcb-66b472185848");
 <dd>
 
 Update the specified secrets for a connection. Other secrets aren't updated. All properties for a secret must be specified together. For example, to update the `routeSecret`, you must specify both `publicKey` and `privateKey`.
-
 </dd>
 </dl>
 </dd>
@@ -8000,7 +7933,6 @@ await client.connections.updateSecrets("c3ec3e65-286d-4248-8bcb-66b472185848", {
 <dd>
 
 Uploads authentication information for an inbound connection.
-
 </dd>
 </dl>
 </dd>
@@ -8103,7 +8035,6 @@ await client.connections.integrationServiceUploadInboundSecret("ID", {
 <dd>
 
 Lists outbound connections for the specified vault.
-
 </dd>
 </dl>
 </dd>
@@ -8171,7 +8102,6 @@ await client.connections.integrationServiceListOutboundIntegration({
 <dd>
 
 Creates an outbound connection for a vault.
-
 </dd>
 </dl>
 </dd>
@@ -9442,7 +9372,6 @@ await client.connections.integrationServiceCreateOutboundIntegration({
 <dd>
 
 Returns the specified outbound connection.
-
 </dd>
 </dl>
 </dd>
@@ -9505,7 +9434,6 @@ await client.connections.integrationServiceGetOutboundIntegration("ID");
 <dd>
 
 Updates the specified outbound connection .
-
 </dd>
 </dl>
 </dd>
@@ -10784,7 +10712,6 @@ await client.connections.integrationServiceUpdateOutboundIntegration("ID", {
 <dd>
 
 Deletes the specified outbound connection.
-
 </dd>
 </dl>
 </dd>
@@ -10847,7 +10774,6 @@ await client.connections.integrationServiceDeleteOutboundIntegration("ID");
 <dd>
 
 Uploads authentication information for an outbound connection.
-
 </dd>
 </dl>
 </dd>
@@ -10952,7 +10878,6 @@ await client.connections.integrationServiceUploadSecret("ID", {
 <dd>
 
 Returns the status and details of a specific asynchronous operation.
-
 </dd>
 </dl>
 </dd>
@@ -11017,7 +10942,6 @@ await client.operations.operationServiceGetOperation("ID");
 <dd>
 
 Lists permissions assigned to a member.
-
 </dd>
 </dl>
 </dd>
@@ -11123,7 +11047,6 @@ await client.roles.roleServiceListPermissionsOfMember("member.ID", {
 <dd>
 
 Lists roles assigned to a member as role-to-resource pairs.
-
 </dd>
 </dl>
 </dd>
@@ -11210,7 +11133,6 @@ await client.roles.roleServiceListRolesOfMember("member.ID", {
 <dd>
 
 Lists roles assigned to a <a href='#Policies'>policy</a>.
-
 </dd>
 </dl>
 </dd>
@@ -11287,7 +11209,6 @@ await client.roles.roleServiceListRolesOfPolicy("policyID", {
 <dd>
 
 Lists Skyflow-defined roles. You can't update or delete these roles.
-
 </dd>
 </dl>
 </dd>
@@ -11352,7 +11273,6 @@ await client.roles.roleServiceListRoleDefinitions({
 <dd>
 
 Lists roles associated with a resource.
-
 </dd>
 </dl>
 </dd>
@@ -11427,7 +11347,6 @@ await client.roles.roleServiceListRoles({
 <dd>
 
 Creates a custom role for the specified resource. After you create a role, you need to <a href='#RoleService_AssignRole'>assign the role</a> to a user or service account.
-
 </dd>
 </dl>
 </dd>
@@ -11508,7 +11427,6 @@ await client.roles.roleServiceCreateRole({
 <dd>
 
 Assigns a role to a member.
-
 </dd>
 </dl>
 </dd>
@@ -11524,30 +11442,17 @@ Assigns a role to a member.
 
 ```typescript
 await client.roles.roleServiceAssignRole({
-    ID: "est Duis anim Lorem",
+    ID: "ca0d2089cb2546e0bc646b73439eb554",
     members: [
         {
-            ID: "nostrud Duis sunt officia dolo",
-            type: "NONE",
-            name: "voluptate consequat dolore enim",
-            email: "nisi eiusmod non",
-            status: "NONE",
-        },
-        {
-            ID: "nisi in ips",
-            type: "NONE",
-            name: "ex sunt mollit laborum nostrud",
-            email: "dolor anim exercitation Duis",
-            status: "NONE",
-        },
-        {
-            ID: "aute",
-            type: "NONE",
-            name: "eiusmod reprehenderit sed labore",
-            email: "deserunt dolor Duis nostrud",
-            status: "NONE",
+            ID: "fb897a88d4a14236aa3d519670692e43",
+            type: "SERVICE_ACCOUNT",
+            name: "my-service-account",
+            email: "sa-fb897a88d4a1@skyflow.com",
+            status: "ACTIVE",
         },
     ],
+    condition: "request.context.role == 'admin' && request.time < timestamp(\"2026-12-29T06:30:00Z\")",
 });
 ```
 
@@ -11596,7 +11501,6 @@ await client.roles.roleServiceAssignRole({
 <dd>
 
 Removes a role from members.
-
 </dd>
 </dl>
 </dd>
@@ -11684,7 +11588,6 @@ await client.roles.roleServiceUnassignRole({
 <dd>
 
 Returns the specified role.
-
 </dd>
 </dl>
 </dd>
@@ -11747,7 +11650,6 @@ await client.roles.roleServiceGetRole("ID");
 <dd>
 
 Deletes a custom role. Attempting to delete Skyflow-defined roles results in an error.
-
 </dd>
 </dl>
 </dd>
@@ -11810,7 +11712,6 @@ await client.roles.roleServiceDeleteRole("ID");
 <dd>
 
 Updates a custom role. Attempting to update Skyflow-defined roles results in an error.
-
 </dd>
 </dl>
 </dd>
@@ -11890,7 +11791,6 @@ await client.roles.roleServiceUpdateRole("ID", {
 <dd>
 
 Lists members that are assign the specified role.
-
 </dd>
 </dl>
 </dd>
@@ -11972,7 +11872,6 @@ await client.roles.roleServiceListMembersByRole("ID", {
 <dd>
 
 Lists policies associated with a resource.
-
 </dd>
 </dl>
 </dd>
@@ -12048,7 +11947,6 @@ await client.policies.policyAuthoringServiceListPolicies({
 <dd>
 
 Creates a policy for the specified resource.
-
 </dd>
 </dl>
 </dd>
@@ -12220,7 +12118,6 @@ await client.policies.policyAuthoringServiceCreatePolicy({
 <dd>
 
 Assigns a policy to one or more <a href='#Roles'>roles</a>.
-
 </dd>
 </dl>
 </dd>
@@ -12332,7 +12229,6 @@ await client.policies.policyAuthoringServiceAssignPolicy({
 <dd>
 
 Creates a rule in a policy.
-
 </dd>
 </dl>
 </dd>
@@ -12428,7 +12324,6 @@ await client.policies.policyAuthoringServiceCreateRule({
 <dd>
 
 Returns the specified rule.
-
 </dd>
 </dl>
 </dd>
@@ -12501,7 +12396,6 @@ await client.policies.policyAuthoringServiceGetRule("ID", {
 <dd>
 
 Deletes a rule from a policy.
-
 </dd>
 </dl>
 </dd>
@@ -12574,7 +12468,6 @@ await client.policies.policyAuthoringServiceDeleteRule("ID", {
 <dd>
 
 Update a rule.
-
 </dd>
 </dl>
 </dd>
@@ -12678,7 +12571,6 @@ await client.policies.policyAuthoringServiceUpdateRule("ID", {
 <dd>
 
 Unassigns a policy from one or more <a href='#Roles'>roles</a>.
-
 </dd>
 </dl>
 </dd>
@@ -12767,7 +12659,6 @@ await client.policies.policyAuthoringServiceUnassignPolicy({
 <dd>
 
 Returns the specified policy.
-
 </dd>
 </dl>
 </dd>
@@ -12830,7 +12721,6 @@ await client.policies.policyAuthoringServiceGetPolicy("ID");
 <dd>
 
 Deletes the specified policy.
-
 </dd>
 </dl>
 </dd>
@@ -12893,7 +12783,6 @@ await client.policies.policyAuthoringServiceDeletePolicy("ID");
 <dd>
 
 Updates the specified policy.
-
 </dd>
 </dl>
 </dd>
@@ -13125,7 +13014,6 @@ await client.policies.policyAuthoringServiceUpdatePolicy("ID", {
 <dd>
 
 Updates a policy's status.
-
 </dd>
 </dl>
 </dd>
@@ -13198,7 +13086,6 @@ await client.policies.policyAuthoringServiceUpdateStatus("ID", {
 <dd>
 
 Lists policies assigned to a role.
-
 </dd>
 </dl>
 </dd>
@@ -13277,7 +13164,6 @@ await client.policies.policyAuthoringServiceListPoliciesByRole("roleID", {
 <dd>
 
 Lists service accounts.
-
 </dd>
 </dl>
 </dd>
@@ -13353,7 +13239,6 @@ await client.serviceAccounts.serviceAccountServiceListServiceAccounts({
 <dd>
 
 Creates a service account.
-
 </dd>
 </dl>
 </dd>
@@ -13422,7 +13307,6 @@ await client.serviceAccounts.serviceAccountServiceCreateServiceAccount({
 <dd>
 
 Returns the specified service account.
-
 </dd>
 </dl>
 </dd>
@@ -13485,7 +13369,6 @@ await client.serviceAccounts.serviceAccountServiceGetServiceAccount("ID");
 <dd>
 
 Deletes the specified service account.
-
 </dd>
 </dl>
 </dd>
@@ -13548,7 +13431,6 @@ await client.serviceAccounts.serviceAccountServiceDeleteServiceAccount("ID");
 <dd>
 
 Updates the specified service account.
-
 </dd>
 </dl>
 </dd>
@@ -13623,7 +13505,6 @@ await client.serviceAccounts.serviceAccountServiceUpdateServiceAccount("b24e7ba8
 <dd>
 
 Lists API keys for the specified service account.
-
 </dd>
 </dl>
 </dd>
@@ -13686,7 +13567,6 @@ await client.serviceAccounts.serviceAccountServiceListApiKeys("ID");
 <dd>
 
 Creates an API key for the specified service account.
-
 </dd>
 </dl>
 </dd>
@@ -13749,7 +13629,6 @@ await client.serviceAccounts.serviceAccountServiceCreateApiKey("ID");
 <dd>
 
 Returns the specified API key.
-
 </dd>
 </dl>
 </dd>
@@ -13820,7 +13699,6 @@ await client.serviceAccounts.serviceAccountServiceGetApiKey("ID", "keyID");
 <dd>
 
 Deletes the specified API key.
-
 </dd>
 </dl>
 </dd>
@@ -13891,7 +13769,6 @@ await client.serviceAccounts.serviceAccountServiceDeleteApiKey("ID", "keyID");
 <dd>
 
 Rotates the specified API key.
-
 </dd>
 </dl>
 </dd>
@@ -13962,7 +13839,6 @@ await client.serviceAccounts.serviceAccountServiceRotateApiKey("ID", "keyID");
 <dd>
 
 Lists keys for the specified service account.
-
 </dd>
 </dl>
 </dd>
@@ -14033,7 +13909,6 @@ await client.serviceAccounts.serviceAccountServiceListServiceAccountKeys("ID");
 <dd>
 
 Creates a key for the specified service account.
-
 </dd>
 </dl>
 </dd>
@@ -14096,7 +13971,6 @@ await client.serviceAccounts.serviceAccountServiceCreateServiceAccountKey("ID");
 <dd>
 
 Rotates the specified key.
-
 </dd>
 </dl>
 </dd>
@@ -14167,7 +14041,6 @@ await client.serviceAccounts.serviceAccountServiceRotateServiceAccountKey("ID", 
 <dd>
 
 Returns the specified key.
-
 </dd>
 </dl>
 </dd>
@@ -14248,7 +14121,6 @@ await client.serviceAccounts.serviceAccountServiceGetServiceAccountKey("ID", "ke
 <dd>
 
 Deletes the specified key.
-
 </dd>
 </dl>
 </dd>
@@ -14319,7 +14191,6 @@ await client.serviceAccounts.serviceAccountServiceDeleteServiceAccountKey("ID", 
 <dd>
 
 Returns signed token keys for the specified service account.
-
 </dd>
 </dl>
 </dd>
@@ -14382,7 +14253,6 @@ await client.serviceAccounts.serviceAccountServiceListSignedDataTokenKey("ID");
 <dd>
 
 Creates a signed token key for the specified service account.
-
 </dd>
 </dl>
 </dd>
@@ -14445,7 +14315,6 @@ await client.serviceAccounts.serviceAccountServiceCreateSignedDataTokenKey("ID")
 <dd>
 
 Rotates the specified signed token key.
-
 </dd>
 </dl>
 </dd>
@@ -14516,7 +14385,6 @@ await client.serviceAccounts.serviceAccountServiceRotateSignedDataTokenKey("ID",
 <dd>
 
 Returns the specified signed token key.
-
 </dd>
 </dl>
 </dd>
@@ -14587,7 +14455,6 @@ await client.serviceAccounts.serviceAccountServiceGetSignedDataTokenKey("ID", "k
 <dd>
 
 Deletes the specified signed token key.
-
 </dd>
 </dl>
 </dd>
@@ -14660,7 +14527,6 @@ await client.serviceAccounts.serviceAccountServiceDeleteSignedDataTokenKey("ID",
 <dd>
 
 Lists users in the account.
-
 </dd>
 </dl>
 </dd>
@@ -14732,7 +14598,6 @@ await client.users.userServiceListUsers({
 <dd>
 
 Creates a user.
-
 </dd>
 </dl>
 </dd>
@@ -14810,7 +14675,6 @@ await client.users.userServiceCreateUser({
 <dd>
 
 Returns the specified user.
-
 </dd>
 </dl>
 </dd>
@@ -14873,7 +14737,6 @@ await client.users.userServiceGetUser("ID");
 <dd>
 
 Deletes a user.
-
 </dd>
 </dl>
 </dd>
@@ -14936,7 +14799,6 @@ await client.users.userServiceDeleteUser("ID");
 <dd>
 
 Updates the specified user.
-
 </dd>
 </dl>
 </dd>
@@ -15023,7 +14885,6 @@ await client.users.userServiceUpdateUser("ID", {
 <dd>
 
 Lists the vault templates available to an account.
-
 </dd>
 </dl>
 </dd>
@@ -15094,7 +14955,6 @@ await client.vaultTemplates.vaultTemplateServiceListVaultTemplates({
 <dd>
 
 Returns the specified vault template.
-
 </dd>
 </dl>
 </dd>
@@ -15159,7 +15019,6 @@ await client.vaultTemplates.vaultTemplateServiceGetVaultTemplate("ID");
 <dd>
 
 Lists the vaults you can access in a workspace.
-
 </dd>
 </dl>
 </dd>
@@ -15232,7 +15091,6 @@ await client.vaults.objectVaultServiceListObjectVaults({
 <dd>
 
 Creates a vault.
-
 </dd>
 </dl>
 </dd>
@@ -15381,7 +15239,6 @@ await client.vaults.objectVaultServiceCreateObjectVault({
 <dd>
 
 Returns the specified vault.
-
 </dd>
 </dl>
 </dd>
@@ -15454,7 +15311,6 @@ await client.vaults.objectVaultServiceGetObjectVault("ID", {
 <dd>
 
 Deletes the specified vault and everything contained within it. This operation is asynchronous and returns an operation ID that you can use to track the deletion status with [Get Operation Status](/api/management/operations/operation-service-get-operation).
-
 </dd>
 </dl>
 </dd>
@@ -15517,7 +15373,6 @@ await client.vaults.objectVaultServiceDeleteObjectVault("ID");
 <dd>
 
 Updates the specified vault.
-
 </dd>
 </dl>
 </dd>
@@ -15675,7 +15530,6 @@ await client.vaults.objectVaultServiceUpdateObjectVault("ID", {
 <dd>
 
 Returns a list of schema versions for the specified vault.
-
 </dd>
 </dl>
 </dd>
@@ -15738,7 +15592,6 @@ await client.vaults.objectVaultServiceListObjectVaultVersion("vaultID");
 <dd>
 
 Returns the specified vault schema version.
-
 </dd>
 </dl>
 </dd>
@@ -15811,7 +15664,6 @@ await client.vaults.objectVaultServiceGetObjectVaultVersion("vaultID", "versionT
 <dd>
 
 Lists the workspaces in an account.
-
 </dd>
 </dl>
 </dd>
@@ -15880,7 +15732,6 @@ await client.workspaces.workspaceServiceListWorkspaces({
 <dd>
 
 Creates a workspace for an account.
-
 </dd>
 </dl>
 </dd>
@@ -15990,7 +15841,6 @@ await client.workspaces.workspaceServiceCreateWorkspace({
 <dd>
 
 Returns the specified workspace.
-
 </dd>
 </dl>
 </dd>
@@ -16053,7 +15903,6 @@ await client.workspaces.workspaceServiceGetWorkspace("ID");
 <dd>
 
 Deletes the specified Workspace and the entities it contains.
-
 </dd>
 </dl>
 </dd>
@@ -16116,7 +15965,6 @@ await client.workspaces.workspaceServiceDeleteWorkspace("ID");
 <dd>
 
 Updates the specified Workspace.
-
 </dd>
 </dl>
 </dd>
@@ -16236,7 +16084,6 @@ await client.workspaces.workspaceServiceUpdateWorkspace("ID", {
 <dd>
 
 Lists members for the specified workspace.
-
 </dd>
 </dl>
 </dd>
@@ -16318,7 +16165,6 @@ await client.workspaces.workspaceServiceListMembers("ID", {
 <dd>
 
 Lists webhooks that match the specified filter criteria.
-
 </dd>
 </dl>
 </dd>
@@ -16388,7 +16234,6 @@ await client.webhooks.webhookServiceListWebhooks({
 <dd>
 
 Creates a new webhook to receive event notifications from Skyflow.
-
 </dd>
 </dl>
 </dd>
@@ -16451,7 +16296,6 @@ await client.webhooks.webhookServiceCreateWebhook();
 <dd>
 
 Returns the specified webhook.
-
 </dd>
 </dl>
 </dd>
@@ -16514,7 +16358,6 @@ await client.webhooks.webhookServiceGetWebhook("webhookID");
 <dd>
 
 Deletes the specified webhook.
-
 </dd>
 </dl>
 </dd>
@@ -16577,7 +16420,6 @@ await client.webhooks.webhookServiceDeleteWebhook("webhookID");
 <dd>
 
 Updates the specified webhook.
-
 </dd>
 </dl>
 </dd>
@@ -16650,7 +16492,6 @@ await client.webhooks.webhookServiceUpdateWebhook("webhookID");
 <dd>
 
 Retrieves a list of [triggers](/docs/processing/triggers/overview).
-
 </dd>
 </dl>
 </dd>
@@ -16719,7 +16560,6 @@ await client.triggers.listTriggers({
 <dd>
 
 Creates a new [trigger](/docs/processing/triggers/overview) to automate actions based on input events.
-
 </dd>
 </dl>
 </dd>
@@ -16782,7 +16622,6 @@ await client.triggers.createTrigger();
 <dd>
 
 Retrieves the specified [trigger](/docs/processing/triggers/overview).
-
 </dd>
 </dl>
 </dd>
@@ -16845,7 +16684,6 @@ await client.triggers.getTrigger("triggerID");
 <dd>
 
 Deletes the specified [trigger](/docs/processing/triggers/overview).
-
 </dd>
 </dl>
 </dd>
@@ -16908,7 +16746,6 @@ await client.triggers.deleteTrigger("triggerID");
 <dd>
 
 Updates the specified [trigger](/docs/processing/triggers/overview). Only properties included in the request are updated.
-
 </dd>
 </dl>
 </dd>
@@ -16956,6 +16793,781 @@ await client.triggers.updateTrigger("triggerID");
 <dd>
 
 **requestOptions:** `Triggers.RequestOptions`
+
+</dd>
+</dl>
+</dd>
+</dl>
+
+</dd>
+</dl>
+</details>
+
+## DetectConfigurationsV2
+
+<details><summary><code>client.detectConfigurationsV2.<a href="/src/api/resources/detectConfigurationsV2/client/Client.ts">create</a>({ ...params }) -> Skyflow.CreateDetectConfigResponseV2</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Creates a new detect configuration.<br/><br/>Requires the Detect Manager or Vault Owner role for the vault.<br/><br/><b>Note</b>: V2 API is in beta.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```typescript
+await client.detectConfigurationsV2.create({
+    name: "pii-redaction-config",
+    description: "De-identifies PII in text and files",
+    vaultId: "$VAULT_ID",
+    detect: {
+        entities: [
+            {
+                entityType: "NAME",
+                deidentificationType: "VAULT_TOKEN",
+                destination: "persons.name",
+            },
+            {
+                entityType: "DOB",
+                deidentificationType: "ENTITY_UNIQUE_COUNTER",
+                transformation: {
+                    shiftDates: {
+                        minDays: 10,
+                        maxDays: 30,
+                    },
+                },
+            },
+            {
+                entityType: "ALL",
+                deidentificationType: "ENTITY_UNIQUE_COUNTER",
+            },
+        ],
+        objectEntities: [
+            {
+                entityType: "FACE",
+                deidentificationType: "REDACT",
+            },
+        ],
+        restrict: ["restrict"],
+        skip: ["skip"],
+        customTypes: [
+            {
+                label: "EMPLOYEE_ID",
+                match: ["EMP-[0-9]{6}"],
+            },
+        ],
+        returnEntities: "EXCLUDE_SENSITIVE_DATA",
+    },
+    media: {
+        audio: {
+            outputProcessedAudio: true,
+            outputTranscription: "DIARIZED_TRANSCRIPTION",
+            bleep: {
+                startPadding: 0.5,
+                stopPadding: 0.2,
+                frequency: 600,
+                gain: -3,
+            },
+        },
+        document: {
+            pdf: {
+                processingMode: "TEXT_LAYER",
+                density: 200,
+                maxResolution: 3000,
+            },
+        },
+        image: {
+            outputProcessedImage: true,
+            outputOcrText: false,
+            maskingMethod: "BLACKBOX",
+        },
+    },
+});
+```
+
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**request:** `Skyflow.DetectConfigV2`
+
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**requestOptions:** `DetectConfigurationsV2.RequestOptions`
+
+</dd>
+</dl>
+</dd>
+</dl>
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.detectConfigurationsV2.<a href="/src/api/resources/detectConfigurationsV2/client/Client.ts">listByVault</a>(vaultId, { ...params }) -> Skyflow.ListDetectConfigResponseV2</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Returns all Detect Configurations for the vault.<br/><br/>Requires the Detect Invoker, Detect Manager or Vault Owner role for the vault.<br/><br/><b>Note</b>: V2 API is in beta.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```typescript
+await client.detectConfigurationsV2.listByVault("vaultId", {
+    page: 1,
+    limit: 1,
+});
+```
+
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**vaultId:** `string`
+
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**request:** `Skyflow.DetectConfigurationsV2ListByVaultRequest`
+
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**requestOptions:** `DetectConfigurationsV2.RequestOptions`
+
+</dd>
+</dl>
+</dd>
+</dl>
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.detectConfigurationsV2.<a href="/src/api/resources/detectConfigurationsV2/client/Client.ts">get</a>(configurationId) -> Skyflow.GetDetectConfigResponseV2</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Returns the specified Detect Configuration.<br/><br/>Requires the Detect Invoker, Detect Manager or Vault Owner role for the vault.<br/><br/><b>Note</b>: V2 API is in beta.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```typescript
+await client.detectConfigurationsV2.get("configurationId");
+```
+
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**configurationId:** `string`
+
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**requestOptions:** `DetectConfigurationsV2.RequestOptions`
+
+</dd>
+</dl>
+</dd>
+</dl>
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.detectConfigurationsV2.<a href="/src/api/resources/detectConfigurationsV2/client/Client.ts">update</a>(configurationId, { ...params }) -> Skyflow.UpdateDetectConfigResponseV2</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Updates the specified Detect Configuration.<br/><br/>Requires the Detect Manager or Vault Owner role for the vault.<br/><br/><b>Note</b>: V2 API is in beta.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```typescript
+await client.detectConfigurationsV2.update("configurationId", {
+    name: "pii-redaction-config",
+    description: "De-identifies PII in text and files",
+    vaultId: "$VAULT_ID",
+    detect: {
+        entities: [
+            {
+                entityType: "NAME",
+                deidentificationType: "VAULT_TOKEN",
+                destination: "persons.name",
+            },
+            {
+                entityType: "DOB",
+                deidentificationType: "ENTITY_UNIQUE_COUNTER",
+                transformation: {
+                    shiftDates: {
+                        minDays: 10,
+                        maxDays: 30,
+                    },
+                },
+            },
+            {
+                entityType: "ALL",
+                deidentificationType: "ENTITY_UNIQUE_COUNTER",
+            },
+        ],
+        objectEntities: [
+            {
+                entityType: "FACE",
+                deidentificationType: "REDACT",
+            },
+        ],
+        restrict: ["restrict"],
+        skip: ["skip"],
+        customTypes: [
+            {
+                label: "EMPLOYEE_ID",
+                match: ["EMP-[0-9]{6}"],
+            },
+        ],
+        returnEntities: "EXCLUDE_SENSITIVE_DATA",
+    },
+    media: {
+        audio: {
+            outputProcessedAudio: true,
+            outputTranscription: "DIARIZED_TRANSCRIPTION",
+            bleep: {
+                startPadding: 0.5,
+                stopPadding: 0.2,
+                frequency: 600,
+                gain: -3,
+            },
+        },
+        document: {
+            pdf: {
+                processingMode: "TEXT_LAYER",
+                density: 200,
+                maxResolution: 3000,
+            },
+        },
+        image: {
+            outputProcessedImage: true,
+            outputOcrText: false,
+            maskingMethod: "BLACKBOX",
+        },
+    },
+});
+```
+
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**configurationId:** `string`
+
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**request:** `Skyflow.DetectConfigV2`
+
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**requestOptions:** `DetectConfigurationsV2.RequestOptions`
+
+</dd>
+</dl>
+</dd>
+</dl>
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.detectConfigurationsV2.<a href="/src/api/resources/detectConfigurationsV2/client/Client.ts">delete</a>(configurationId) -> Skyflow.DeleteDetectConfigResponseV2</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Deletes the specified Detect Configuration.<br/><br/>Requires the Detect Manager or Vault Owner role for the vault.<br/><br/><b>Note</b>: V2 API is in beta.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```typescript
+await client.detectConfigurationsV2.delete("configurationId");
+```
+
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**configurationId:** `string`
+
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**requestOptions:** `DetectConfigurationsV2.RequestOptions`
+
+</dd>
+</dl>
+</dd>
+</dl>
+
+</dd>
+</dl>
+</details>
+
+## FlowVaults
+
+<details><summary><code>client.flowVaults.<a href="/src/api/resources/flowVaults/client/Client.ts">list</a>() -> Skyflow.ListVaultsResponse</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Lists the vaults you can access in a workspace.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```typescript
+await client.flowVaults.list();
+```
+
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**requestOptions:** `FlowVaults.RequestOptions`
+
+</dd>
+</dl>
+</dd>
+</dl>
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.flowVaults.<a href="/src/api/resources/flowVaults/client/Client.ts">create</a>({ ...params }) -> Skyflow.CreateVaultResponse</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Creates a vault.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```typescript
+await client.flowVaults.create();
+```
+
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**request:** `Skyflow.CreateVaultRequest`
+
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**requestOptions:** `FlowVaults.RequestOptions`
+
+</dd>
+</dl>
+</dd>
+</dl>
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.flowVaults.<a href="/src/api/resources/flowVaults/client/Client.ts">get</a>(id) -> Skyflow.GetVaultResponse</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Returns the specified vault.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```typescript
+await client.flowVaults.get("ID");
+```
+
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**id:** `string` — Unique ID of the vault.
+
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**requestOptions:** `FlowVaults.RequestOptions`
+
+</dd>
+</dl>
+</dd>
+</dl>
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.flowVaults.<a href="/src/api/resources/flowVaults/client/Client.ts">delete</a>(id) -> Skyflow.DeleteVaultResponse</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Deletes the specified vault and everything contained within it.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```typescript
+await client.flowVaults.delete("ID");
+```
+
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**id:** `string` — ID of the vault.
+
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**requestOptions:** `FlowVaults.RequestOptions`
+
+</dd>
+</dl>
+</dd>
+</dl>
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.flowVaults.<a href="/src/api/resources/flowVaults/client/Client.ts">update</a>(id, { ...params }) -> Skyflow.UpdateVaultResponse</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Updates the specified vault.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```typescript
+await client.flowVaults.update("ID");
+```
+
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**id:** `string` — Unique ID of the vault.
+
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**request:** `Skyflow.UpdateVaultRequest`
+
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**requestOptions:** `FlowVaults.RequestOptions`
 
 </dd>
 </dl>

@@ -21,4 +21,6 @@ export interface DetectConfiguration {
     image?: Skyflow.DetectConfigurationImage;
     /** Mappings for source and de-identified file columns in a vault. */
     vault_file_mappings?: Skyflow.DetectConfigurationVaultFileMappingsItem[];
+    /** If `true`, excludes entity list from the output. */
+    skip_entities?: boolean;
 }
