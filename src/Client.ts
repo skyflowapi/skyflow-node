@@ -24,6 +24,8 @@ import { Vaults } from "./api/resources/vaults/client/Client";
 import { Workspaces } from "./api/resources/workspaces/client/Client";
 import { Webhooks } from "./api/resources/webhooks/client/Client";
 import { Triggers } from "./api/resources/triggers/client/Client";
+import { DetectConfigurationsV2 } from "./api/resources/detectConfigurationsV2/client/Client";
+import { FlowVaults } from "./api/resources/flowVaults/client/Client";
 
 export declare namespace SkyflowClient {
     export interface Options {
@@ -71,6 +73,8 @@ export class SkyflowClient {
     protected _workspaces: Workspaces | undefined;
     protected _webhooks: Webhooks | undefined;
     protected _triggers: Triggers | undefined;
+    protected _detectConfigurationsV2: DetectConfigurationsV2 | undefined;
+    protected _flowVaults: FlowVaults | undefined;
 
     constructor(protected readonly _options: SkyflowClient.Options = {}) {}
 
@@ -152,5 +156,13 @@ export class SkyflowClient {
 
     public get triggers(): Triggers {
         return (this._triggers ??= new Triggers(this._options));
+    }
+
+    public get detectConfigurationsV2(): DetectConfigurationsV2 {
+        return (this._detectConfigurationsV2 ??= new DetectConfigurationsV2(this._options));
+    }
+
+    public get flowVaults(): FlowVaults {
+        return (this._flowVaults ??= new FlowVaults(this._options));
     }
 }

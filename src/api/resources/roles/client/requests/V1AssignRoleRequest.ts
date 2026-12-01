@@ -7,26 +7,15 @@ import * as Skyflow from "../../../../index";
 /**
  * @example
  *     {
- *         ID: "est Duis anim Lorem",
+ *         ID: "ca0d2089cb2546e0bc646b73439eb554",
  *         members: [{
- *                 ID: "nostrud Duis sunt officia dolo",
- *                 type: "NONE",
- *                 name: "voluptate consequat dolore enim",
- *                 email: "nisi eiusmod non",
- *                 status: "NONE"
- *             }, {
- *                 ID: "nisi in ips",
- *                 type: "NONE",
- *                 name: "ex sunt mollit laborum nostrud",
- *                 email: "dolor anim exercitation Duis",
- *                 status: "NONE"
- *             }, {
- *                 ID: "aute",
- *                 type: "NONE",
- *                 name: "eiusmod reprehenderit sed labore",
- *                 email: "deserunt dolor Duis nostrud",
- *                 status: "NONE"
- *             }]
+ *                 ID: "fb897a88d4a14236aa3d519670692e43",
+ *                 type: "SERVICE_ACCOUNT",
+ *                 name: "my-service-account",
+ *                 email: "sa-fb897a88d4a1@skyflow.com",
+ *                 status: "ACTIVE"
+ *             }],
+ *         condition: "request.context.role == 'admin' && request.time < timestamp(\"2026-12-29T06:30:00Z\")"
  *     }
  */
 export interface V1AssignRoleRequest {
@@ -34,4 +23,6 @@ export interface V1AssignRoleRequest {
     ID?: string;
     /** Members to assign the role to. *Members* are actors within an account. See `type`. */
     members?: Skyflow.V1Member[];
+    /** A [Common Expression Language (CEL)](https://cel.dev/) expression evaluated at runtime. The role assignment only applies when the condition evaluates to `true`. Supports `request.time` (timestamp), `request.context` (bearer token `ctx` claim), and `request.originIP` (client IP address) variables. */
+    condition?: string;
 }
