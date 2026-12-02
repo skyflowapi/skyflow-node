@@ -21,4 +21,6 @@ export interface UpdateVaultRequest {
     dryRun?: boolean;
     /** If true, skips data validation. */
     skipDataValidation?: boolean;
+    /** If true, the vault's synthetic token sets are provisioned and filled in the background: the call returns at once with an operation ID to poll with Get Operation. Required when the request creates synthetic token groups, raises their syntheticTokenCount, or adds new ones. */
+    asynchronous?: boolean;
 }

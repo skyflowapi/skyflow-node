@@ -18,4 +18,6 @@ export interface V1CreateStsConfigRequest {
     /** list of service account IDs; */
     serviceAccountIDs?: string[];
     accountID?: string;
+    /** Audience to which the subject token must belong to. */
+    audience?: string;
 }

@@ -23,4 +23,6 @@ export interface CreateVaultRequest {
     useMasterKey?: Skyflow.MasterKey;
     /** If true, validates the request without executing it. */
     dryRun?: boolean;
+    /** If true, the vault's synthetic token sets are provisioned and filled in the background: the call returns at once with an operation ID to poll with Get Operation. Required when the request creates synthetic token groups, raises their syntheticTokenCount, or adds new ones. */
+    asynchronous?: boolean;
 }

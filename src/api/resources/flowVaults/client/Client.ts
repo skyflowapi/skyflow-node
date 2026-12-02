@@ -39,6 +39,7 @@ export class FlowVaults {
     /**
      * Lists the vaults you can access in a workspace.
      *
+     * @param {Skyflow.FlowVaultsListRequest} request
      * @param {FlowVaults.RequestOptions} requestOptions - Request-specific configuration.
      *
      * @throws {@link Skyflow.BadRequestError}
@@ -47,15 +48,47 @@ export class FlowVaults {
      * @throws {@link Skyflow.InternalServerError}
      *
      * @example
-     *     await client.flowVaults.list()
+     *     await client.flowVaults.list({
+     *         workspaceID: "workspaceID",
+     *         offset: "offset",
+     *         limit: "limit",
+     *         fetchMetadataOnly: true,
+     *         "filterOps.name": "filterOps.name"
+     *     })
      */
-    public list(requestOptions?: FlowVaults.RequestOptions): core.HttpResponsePromise<Skyflow.ListVaultsResponse> {
-        return core.HttpResponsePromise.fromPromise(this.__list(requestOptions));
+    public list(
+        request: Skyflow.FlowVaultsListRequest = {},
+        requestOptions?: FlowVaults.RequestOptions,
+    ): core.HttpResponsePromise<Skyflow.ListVaultsResponse> {
+        return core.HttpResponsePromise.fromPromise(this.__list(request, requestOptions));
     }
 
     private async __list(
+        request: Skyflow.FlowVaultsListRequest = {},
         requestOptions?: FlowVaults.RequestOptions,
     ): Promise<core.WithRawResponse<Skyflow.ListVaultsResponse>> {
+        const { workspaceID: workspaceId, offset, limit, fetchMetadataOnly, "filterOps.name": filterOpsName } = request;
+        const _queryParams: Record<string, string | string[] | object | object[] | null> = {};
+        if (workspaceId != null) {
+            _queryParams["workspaceID"] = workspaceId;
+        }
+
+        if (offset != null) {
+            _queryParams["offset"] = offset;
+        }
+
+        if (limit != null) {
+            _queryParams["limit"] = limit;
+        }
+
+        if (fetchMetadataOnly != null) {
+            _queryParams["fetchMetadataOnly"] = fetchMetadataOnly.toString();
+        }
+
+        if (filterOpsName != null) {
+            _queryParams["filterOps.name"] = filterOpsName;
+        }
+
         const _response = await (this._options.fetcher ?? core.fetcher)({
             url: urlJoin(
                 (await core.Supplier.get(this._options.baseUrl)) ??
@@ -79,6 +112,7 @@ export class FlowVaults {
                 ...requestOptions?.headers,
             },
             contentType: "application/json",
+            queryParameters: _queryParams,
             requestType: "json",
             timeoutMs: requestOptions?.timeoutInSeconds != null ? requestOptions.timeoutInSeconds * 1000 : 60000,
             maxRetries: requestOptions?.maxRetries,
@@ -228,6 +262,7 @@ export class FlowVaults {
      * Returns the specified vault.
      *
      * @param {string} id - Unique ID of the vault.
+     * @param {Skyflow.FlowVaultsGetRequest} request
      * @param {FlowVaults.RequestOptions} requestOptions - Request-specific configuration.
      *
      * @throws {@link Skyflow.BadRequestError}
@@ -236,19 +271,29 @@ export class FlowVaults {
      * @throws {@link Skyflow.InternalServerError}
      *
      * @example
-     *     await client.flowVaults.get("ID")
+     *     await client.flowVaults.get("ID", {
+     *         returnIDs: true
+     *     })
      */
     public get(
         id: string,
+        request: Skyflow.FlowVaultsGetRequest = {},
         requestOptions?: FlowVaults.RequestOptions,
     ): core.HttpResponsePromise<Skyflow.GetVaultResponse> {
-        return core.HttpResponsePromise.fromPromise(this.__get(id, requestOptions));
+        return core.HttpResponsePromise.fromPromise(this.__get(id, request, requestOptions));
     }
 
     private async __get(
         id: string,
+        request: Skyflow.FlowVaultsGetRequest = {},
         requestOptions?: FlowVaults.RequestOptions,
     ): Promise<core.WithRawResponse<Skyflow.GetVaultResponse>> {
+        const { returnIDs } = request;
+        const _queryParams: Record<string, string | string[] | object | object[] | null> = {};
+        if (returnIDs != null) {
+            _queryParams["returnIDs"] = returnIDs.toString();
+        }
+
         const _response = await (this._options.fetcher ?? core.fetcher)({
             url: urlJoin(
                 (await core.Supplier.get(this._options.baseUrl)) ??
@@ -272,6 +317,7 @@ export class FlowVaults {
                 ...requestOptions?.headers,
             },
             contentType: "application/json",
+            queryParameters: _queryParams,
             requestType: "json",
             timeoutMs: requestOptions?.timeoutInSeconds != null ? requestOptions.timeoutInSeconds * 1000 : 60000,
             maxRetries: requestOptions?.maxRetries,

@@ -17268,7 +17268,7 @@ await client.detectConfigurationsV2.delete("configurationId");
 
 ## FlowVaults
 
-<details><summary><code>client.flowVaults.<a href="/src/api/resources/flowVaults/client/Client.ts">list</a>() -> Skyflow.ListVaultsResponse</code></summary>
+<details><summary><code>client.flowVaults.<a href="/src/api/resources/flowVaults/client/Client.ts">list</a>({ ...params }) -> Skyflow.ListVaultsResponse</code></summary>
 <dl>
 <dd>
 
@@ -17295,7 +17295,13 @@ Lists the vaults you can access in a workspace.
 <dd>
 
 ```typescript
-await client.flowVaults.list();
+await client.flowVaults.list({
+    workspaceID: "workspaceID",
+    offset: "offset",
+    limit: "limit",
+    fetchMetadataOnly: true,
+    "filterOps.name": "filterOps.name",
+});
 ```
 
 </dd>
@@ -17307,6 +17313,14 @@ await client.flowVaults.list();
 
 <dl>
 <dd>
+
+<dl>
+<dd>
+
+**request:** `Skyflow.FlowVaultsListRequest`
+
+</dd>
+</dl>
 
 <dl>
 <dd>
@@ -17384,7 +17398,7 @@ await client.flowVaults.create();
 </dl>
 </details>
 
-<details><summary><code>client.flowVaults.<a href="/src/api/resources/flowVaults/client/Client.ts">get</a>(id) -> Skyflow.GetVaultResponse</code></summary>
+<details><summary><code>client.flowVaults.<a href="/src/api/resources/flowVaults/client/Client.ts">get</a>(id, { ...params }) -> Skyflow.GetVaultResponse</code></summary>
 <dl>
 <dd>
 
@@ -17411,7 +17425,9 @@ Returns the specified vault.
 <dd>
 
 ```typescript
-await client.flowVaults.get("ID");
+await client.flowVaults.get("ID", {
+    returnIDs: true,
+});
 ```
 
 </dd>
@@ -17428,6 +17444,14 @@ await client.flowVaults.get("ID");
 <dd>
 
 **id:** `string` — Unique ID of the vault.
+
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**request:** `Skyflow.FlowVaultsGetRequest`
 
 </dd>
 </dl>

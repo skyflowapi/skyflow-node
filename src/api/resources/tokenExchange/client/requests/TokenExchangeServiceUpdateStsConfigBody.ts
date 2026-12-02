@@ -15,4 +15,6 @@ export interface TokenExchangeServiceUpdateStsConfigBody {
     contextClaims?: string[];
     /** list of service account IDs; */
     serviceAccountIDs?: string[];
+    /** Audience to which the subject token must belong to. */
+    audience?: string;
 }
