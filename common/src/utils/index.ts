@@ -203,33 +203,52 @@ export interface AuthInfo {
     type: AuthType
 }
 
+/**
+ * A cluster ID must be a single DNS label: letters, digits and hyphens,
+ * 1-63 characters, not starting or ending with a hyphen. Anything else
+ * (`/ @ ? # : .`, whitespace, ...) could change the host the SDK talks to.
+ */
+export const CLUSTER_ID_REGEX = /^[A-Za-z0-9](?:[A-Za-z0-9-]{0,61}[A-Za-z0-9])?$/;
+
+export const isValidClusterId = (clusterId: unknown): boolean =>
+    typeof clusterId === 'string' && CLUSTER_ID_REGEX.test(clusterId.trim());
+
+/**
+ * Builds `https://<clusterId>.<domain>` after checking that `clusterId` is a
+ * valid DNS label, so it can never relocate the request to another host.
+ */
+export function buildClusterURL(clusterId: string, domain: string): string {
+    if (!isValidClusterId(clusterId)) {
+        throw new SkyflowError(SKYFLOW_ERROR_CODE.INVALID_CLUSTER_ID_FORMAT);
+    }
+    return `https://${clusterId.trim()}.${domain}`;
+}
+
 export function getVaultURL(clusterId: string, env: Env) {
     switch (env) {
-        case Env.PROD:
-            return `https://${clusterId}.vault.skyflowapis.com`;
         case Env.SANDBOX:
-            return `https://${clusterId}.vault.skyflowapis-preview.com`;
+            return buildClusterURL(clusterId, 'vault.skyflowapis-preview.com');
         case Env.DEV:
-            return `https://${clusterId}.vault.skyflowapis.dev`;
+            return buildClusterURL(clusterId, 'vault.skyflowapis.dev');
         case Env.STAGE:
-            return `https://${clusterId}.vault.skyflowapis.tech`;
+            return buildClusterURL(clusterId, 'vault.skyflowapis.tech');
+        case Env.PROD:
         default:
-            return `https://${clusterId}.vault.skyflowapis.com`;
+            return buildClusterURL(clusterId, 'vault.skyflowapis.com');
     }
 }
 
 export function getConnectionBaseURL(clusterId: string, env: Env) {
     switch (env) {
-        case Env.PROD:
-            return `https://${clusterId}.gateway.skyflowapis.com`;
         case Env.SANDBOX:
-            return `https://${clusterId}.gateway.skyflowapis-preview.com`;
+            return buildClusterURL(clusterId, 'gateway.skyflowapis-preview.com');
         case Env.DEV:
-            return `https://${clusterId}.gateway.skyflowapis.dev`;
+            return buildClusterURL(clusterId, 'gateway.skyflowapis.dev');
         case Env.STAGE:
-            return `https://${clusterId}.gateway.skyflowapis.tech`;
+            return buildClusterURL(clusterId, 'gateway.skyflowapis.tech');
+        case Env.PROD:
         default:
-            return `https://${clusterId}.gateway.skyflowapis.com`;
+            return buildClusterURL(clusterId, 'gateway.skyflowapis.com');
     }
 }
 
@@ -466,13 +485,24 @@ export const generateSDKMetrics = (logLevel?: LogLevel) => {
     };
 };
 
-export const isValidURL = (url: string) => {
-    if (url && url.substring(0, 5).toLowerCase() !== URL_PROTOCOL.HTTPS) {
+/**
+ * True only for an absolute `https:` URL with a host and no embedded
+ * credentials. The URL is parsed first and the parsed protocol is checked, so
+ * look-alike schemes (`httpsx://`) and userinfo tricks
+ * (`https://skyflow.com@evil.host`) are rejected.
+ */
+export const isValidURL = (url: string): boolean => {
+    if (typeof url !== 'string' || url.trim().length === 0) {
         return false;
     }
     try {
-        const tempUrl = new URL(url);
-        if (tempUrl) return true;
+        const parsed = new URL(url);
+        return (
+            parsed.protocol === `${URL_PROTOCOL.HTTPS}:` &&
+            parsed.hostname.length > 0 &&
+            !parsed.username &&
+            !parsed.password
+        );
     } catch (err) {
         return false;
     }

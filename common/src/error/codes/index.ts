@@ -12,6 +12,8 @@ const _SKYFLOW_ERROR_CODE = {
     INVALID_VAULT_ID: { httpCode: 400, message: errorMessages.INVALID_VAULT_ID },
     EMPTY_CLUSTER_ID: { httpCode: 400, message: errorMessages.EMPTY_CLUSTER_ID },
     INVALID_CLUSTER_ID: { httpCode: 400, message: errorMessages.INVALID_CLUSTER_ID },
+    INVALID_CLUSTER_ID_FORMAT: { httpCode: 400, message: errorMessages.INVALID_CLUSTER_ID_FORMAT },
+    INVALID_VAULT_URL: { httpCode: 400, message: errorMessages.INVALID_VAULT_URL },
 
     INVALID_BEARER_TOKEN: { httpCode: 400, message: errorMessages.INVALID_BEARER_TOKEN },
     INVALID_PARSED_CREDENTIALS_STRING: { httpCode: 400, message: errorMessages.INVALID_PARSED_CREDENTIALS_STRING },

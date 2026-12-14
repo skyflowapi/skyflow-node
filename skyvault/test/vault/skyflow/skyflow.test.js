@@ -73,7 +73,7 @@ describe('Skyflow initialization', () => {
         expect(() => new Skyflow({
             vaultConfigs: [{
                 vaultId: "VAULT_ID",
-                clusterId: "CLUSTER_ID"
+                clusterId: "cluster-id"
             }],
             connectionConfigs: {
                 vaultId: "VAULT_ID",
@@ -86,7 +86,7 @@ describe('Skyflow initialization', () => {
     describe('Detect Controller Tests', () => {
         const validVaultConfig = {
             vaultId: "VAULT_ID",
-            clusterId: "CLUSTER_ID"
+            clusterId: "cluster-id"
         };
 
         const noConfigFoundError = "No vault config found.";
@@ -126,7 +126,7 @@ describe('Skyflow initialization', () => {
     describe('Update Clients Tests', () => {
         const validVaultConfig = {
             vaultId: "VAULT_ID",
-            clusterId: "CLUSTER_ID"
+            clusterId: "cluster-id"
         };
 
         const validConnectionConfig = {
@@ -160,7 +160,7 @@ describe('Skyflow initialization', () => {
     describe('Log Level Tests', () => {
         const validVaultConfig = [{
             vaultId: "VAULT_ID",
-            clusterId: "CLUSTER_ID"
+            clusterId: "cluster-id"
         }];
     
         const invalidLogLevelError = "Invalid log level.";
@@ -222,8 +222,8 @@ describe('Skyflow initialization', () => {
         test('should propagate updated log level to all vault clients via updateLogLevel', () => {
             const skyflow = new Skyflow({
                 vaultConfigs: [
-                    { vaultId: "VAULT_ID_1", clusterId: "CLUSTER_ID" },
-                    { vaultId: "VAULT_ID_2", clusterId: "CLUSTER_ID" }
+                    { vaultId: "VAULT_ID_1", clusterId: "cluster-id" },
+                    { vaultId: "VAULT_ID_2", clusterId: "cluster-id" }
                 ],
                 logLevel: LogLevel.ERROR
             });
@@ -233,7 +233,7 @@ describe('Skyflow initialization', () => {
 
         test('should propagate updated log level to vault and connection clients via updateLogLevel', () => {
             const skyflow = new Skyflow({
-                vaultConfigs: [{ vaultId: "VAULT_ID", clusterId: "CLUSTER_ID" }],
+                vaultConfigs: [{ vaultId: "VAULT_ID", clusterId: "cluster-id" }],
                 connectionConfigs: [{ connectionId: "CONN_ID", connectionUrl: "https://conn.com" }],
                 logLevel: LogLevel.ERROR
             });
@@ -257,7 +257,7 @@ describe('Skyflow initialization', () => {
     describe('Skyflow Credentials Tests', () => {
         const validVaultConfig = [{
             vaultId: "VAULT_ID",
-            clusterId: "CLUSTER_ID"
+            clusterId: "cluster-id"
         }];
         
         const invalidCredentialsError = "Invalid credentials.";
@@ -333,7 +333,7 @@ describe('Skyflow initialization', () => {
     
         const validVaultConfig = {
             vaultId: "VAULT_ID",
-            clusterId: "CLUSTER_ID",
+            clusterId: "cluster-id",
             env: Env.DEV
         };
     
@@ -357,7 +357,7 @@ describe('Skyflow initialization', () => {
     
         test('should throw error for invalid env in vaultConfig', () => {
             expect(() => new Skyflow({
-                vaultConfigs: [{ vaultId: "VAULT_ID", clusterId: "CLUSTER_ID", env: "dummy" }]
+                vaultConfigs: [{ vaultId: "VAULT_ID", clusterId: "cluster-id", env: "dummy" }]
             })).toThrowError(invalidEnvError);
         });
     
@@ -365,12 +365,12 @@ describe('Skyflow initialization', () => {
             const skyflow = new Skyflow({
                 vaultConfigs: [{
                     vaultId: "VAULT_ID",
-                    clusterId: "CLUSTER_ID",
+                    clusterId: "cluster-id",
                 }],
             });
             const updatedVaultConfig = {
                 vaultId: "VAULT_ID",
-                clusterId: "CLUSTER_ID"
+                clusterId: "cluster-id"
             };
             skyflow.updateVaultConfig(updatedVaultConfig);
             expect(skyflow.getVaultConfig(updatedVaultConfig.vaultId)).toStrictEqual(updatedVaultConfig);
@@ -426,7 +426,7 @@ describe('Skyflow initialization', () => {
             });
             const updatedVaultConfig = {
                 vaultId: "ID",
-                clusterId: "CLUSTER_ID",
+                clusterId: "cluster-id",
                 env: Env.PROD
             };
             expect(() => skyflow.updateVaultConfig(updatedVaultConfig)).toThrowError("ID is missing from the config.");
@@ -437,7 +437,7 @@ describe('Skyflow initialization', () => {
                 vaultConfigs: [validVaultConfig],
             });
             const updatedVaultConfig = {
-                clusterId: "CLUSTER_ID",
+                clusterId: "cluster-id",
                 env: Env.PROD
             };
             expect(() => skyflow.updateVaultConfig(updatedVaultConfig)).toThrowError("Invalid vault ID.");
@@ -469,7 +469,7 @@ describe('Skyflow initialization', () => {
     describe('Connection Config Tests', () => {
         const validVaultConfig = {
             vaultId: "VAULT_ID",
-            clusterId: "CLUSTER_ID"
+            clusterId: "cluster-id"
         };
     
         const validConnectionConfig = {

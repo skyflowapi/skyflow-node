@@ -187,3 +187,41 @@ describe('Skyflow facade — timeout / retry / vaultUrl config', () => {
     expect(client.url).toBe('https://abc-cluster.skyvault.skyflowapis.com');
   });
 });
+
+describe('Skyflow facade — clusterId and vaultUrl validation', () => {
+  const urlOf = (sky: Skyflow, vaultId: string): string =>
+    (sky as unknown as { vaultClients: Record<string, { client: { url: string } }> }).vaultClients[vaultId].client.url;
+
+  it.each(['http://custom.example.com', 'httpsx://evil.host', 'https://skyflow.com@evil.host'])(
+    'rejects vaultUrl %s',
+    (vaultUrl) => {
+      expect(() => new Skyflow({
+        vaultConfigs: [{ ...vaultConfig('v1'), vaultUrl }],
+        logLevel: LogLevel.ERROR,
+      })).toThrow(SkyflowError);
+    },
+  );
+
+  it.each(['attacker.com/', 'attacker.com', 'a@b', 'a:443'])('rejects clusterId %s', (clusterId) => {
+    expect(() => newSkyflowWith(vaultConfig('v1', clusterId))).toThrow(SkyflowError);
+  });
+
+  it('trims whitespace around clusterId when building the URL', () => {
+    const sky = newSkyflowWith(vaultConfig('v1', ' abc-cluster\n'));
+    expect(urlOf(sky, 'v1')).toBe('https://abc-cluster.skyvault.skyflowapis.com');
+  });
+
+  it.each([
+    [Env.PROD, 'https://abc.skyvault.skyflowapis.com'],
+    [Env.SANDBOX, 'https://abc.skyvault.skyflowapis-preview.com'],
+    [Env.DEV, 'https://abc.skyvault.skyflowapis.dev'],
+    [Env.STAGE, 'https://abc.skyvault.skyflowapis.tech'],
+  ])('builds the %s URL on the skyvault host', (env, expected) => {
+    const sky = newSkyflowWith({ ...vaultConfig('v1', 'abc'), env });
+    expect(urlOf(sky, 'v1')).toBe(expected);
+  });
+
+  function newSkyflowWith(config: ReturnType<typeof vaultConfig>): Skyflow {
+    return new Skyflow({ vaultConfigs: [config], logLevel: LogLevel.ERROR });
+  }
+});
