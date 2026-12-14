@@ -126,7 +126,7 @@ const skyflowClient = new Skyflow({
   vaultConfigs: [
     {
       vaultId: 'vault-id',       // required
-      clusterId: 'cluster-id',   // required — from the vault URL
+      clusterId: 'cluster-id',   // required — first segment of the vault URL (letters, digits, and hyphens only)
       env: Env.PROD,             // optional — DEV | STAGE | SANDBOX | PROD (default PROD)
       credentials: { token: 'bearer-token' }, // optional — falls back to SKYFLOW_CREDENTIALS
     },
@@ -741,7 +741,7 @@ const skyflowClient = new Skyflow({
     credentials: { token: 'bearer-token' },
     timeout: 30,        // overall per-call timeout in seconds (incl. retries). Default 60.
     maxRetries: 2,      // retry attempts after the first failure (408/429/5xx). Default off.
-    vaultUrl: 'https://cluster-id.skyvault.skyflowapis.com', // optional — override the derived URL
+    vaultUrl: 'https://cluster-id.skyvault.skyflowapis.com', // optional — override the derived URL. Must be https, with no username or password.
   }],
 });
 ```
