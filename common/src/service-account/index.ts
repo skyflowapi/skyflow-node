@@ -125,6 +125,13 @@ function getToken(credentials, options?: BearerTokenOptions): Promise<TokenRespo
                 credentialsObj.tokenUri = options.tokenUri;
             }
 
+            // Validate the token URI that will actually be used (credentials file or override),
+            // so a crafted URI such as `https://skyflow.com@evil.host` cannot redirect the JWT.
+            if (credentialsObj.tokenUri != null && (typeof credentialsObj.tokenUri !== 'string' || !isValidURL(credentialsObj.tokenUri))) {
+                printLog(logs.errorLogs.INVALID_TOKEN_URI, MessageType.ERROR, options?.logLevel);
+                return reject(new SkyflowError(SKYFLOW_ERROR_CODE.INVALID_TOKEN_URI));
+            }
+
             const expiryTime = Math.floor(Date.now() / 1000) + 3600;
             const claims = {
                 iss: credentialsObj.clientId,
@@ -267,6 +274,13 @@ function getSignedTokens(credentials, options: SignedDataTokensOptions): Promise
 
             if (options?.tokenUri) {
                 credentialsObj.tokenUri = options.tokenUri;
+            }
+
+            // Validate the token URI that will actually be used (credentials file or override),
+            // so a crafted URI such as `https://skyflow.com@evil.host` cannot redirect the JWT.
+            if (credentialsObj.tokenUri != null && (typeof credentialsObj.tokenUri !== 'string' || !isValidURL(credentialsObj.tokenUri))) {
+                printLog(logs.errorLogs.INVALID_TOKEN_URI, MessageType.ERROR, options?.logLevel);
+                return reject(new SkyflowError(SKYFLOW_ERROR_CODE.INVALID_TOKEN_URI));
             }
 
             let expiryTime;

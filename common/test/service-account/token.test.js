@@ -1146,3 +1146,62 @@ describe('service-account branch and line coverage', () => {
         ).rejects.toBeDefined();
     });
 });
+
+describe('tokenUri from the credentials is validated before the JWT is signed', () => {
+    const credsWithTokenUri = (tokenURI) => JSON.stringify({
+        clientID: "test-client-id",
+        keyID: "test-key-id",
+        tokenURI,
+        privateKey: "KEY",
+    });
+
+    const UNSAFE_TOKEN_URIS = [
+        'https://skyflow.com@evil.host/v1/auth/sa/oauth/token',
+        'https://user:pass@manage.skyflowapis.com/v1/auth/sa/oauth/token',
+        'http://manage.skyflowapis.com/v1/auth/sa/oauth/token',
+        'httpsx://evil.host',
+        'not-a-url',
+    ];
+
+    let signSpy;
+    beforeEach(() => {
+        signSpy = jest.spyOn(jwt, 'sign').mockReturnValue('mocked_token');
+    });
+
+    afterEach(() => {
+        jest.restoreAllMocks();
+    });
+
+    test.each(UNSAFE_TOKEN_URIS)('getToken rejects credentials tokenUri %s', async (tokenUri) => {
+        await expect(getToken(credsWithTokenUri(tokenUri)))
+            .rejects.toThrow(errorMessages.INVALID_TOKEN_URI);
+        expect(signSpy).not.toHaveBeenCalled();
+    });
+
+    test.each(UNSAFE_TOKEN_URIS)('generateSignedDataTokensFromCreds rejects credentials tokenUri %s', async (tokenUri) => {
+        await expect(generateSignedDataTokensFromCreds(credsWithTokenUri(tokenUri), { dataTokens: ['datatoken1'] }))
+            .rejects.toThrow(errorMessages.INVALID_TOKEN_URI);
+        expect(signSpy).not.toHaveBeenCalled();
+    });
+
+    test('a valid override replaces an unsafe credentials tokenUri', async () => {
+        const getBaseUrlSpy = jest.spyOn(require('../../src/utils'), 'getBaseUrl');
+        const override = 'https://manage.skyflowapis.com/v1/auth/sa/oauth/token';
+        await getToken(credsWithTokenUri('https://skyflow.com@evil.host'), { tokenUri: override });
+        expect(getBaseUrlSpy).toHaveBeenCalledWith(override);
+    });
+
+    test('a missing tokenUri still reports MISSING_TOKEN_URI', async () => {
+        const creds = JSON.stringify({ clientID: "test-client-id", keyID: "test-key-id", privateKey: "KEY" });
+        await expect(getToken(creds)).rejects.toThrow(errorMessages.MISSING_TOKEN_URI);
+    });
+
+    test('generateSignedDataTokensFromCreds accepts a valid https credentials tokenUri', async () => {
+        const result = await generateSignedDataTokensFromCreds(
+            credsWithTokenUri('https://manage.skyflowapis.com/v1/auth/sa/oauth/token'),
+            { dataTokens: ['datatoken1'] },
+        );
+        expect(result).toBeDefined();
+        expect(signSpy).toHaveBeenCalled();
+    });
+});
