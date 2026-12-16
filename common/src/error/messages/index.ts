@@ -14,6 +14,8 @@ const errorMessages = {
     get INVALID_VAULT_ID(): string { return `${errorPrefix()} Initialization failed. Invalid vault ID. Specify a valid vault Id as a string.`; },
     get EMPTY_CLUSTER_ID(): string { return `${errorPrefix()} Initialization failed. Invalid cluster ID. Specify a valid cluster Id for vault with vaultId %s1 .`; },
     get INVALID_CLUSTER_ID(): string { return `${errorPrefix()} Initialization failed. Invalid cluster ID. Specify cluster Id as a string for vault with vaultId %s1.`; },
+    get INVALID_CLUSTER_ID_FORMAT(): string { return `${errorPrefix()} Initialization failed. Invalid cluster ID. Cluster Id must contain only letters, digits and hyphens (1-63 characters, not starting or ending with a hyphen).`; },
+    get INVALID_VAULT_URL(): string { return `${errorPrefix()} Initialization failed. Invalid vault URL. Specify vault Url as a valid https url.`; },
     get INVALID_TOKEN(): string { return `${errorPrefix()} Validation error. Invalid token. Specify a valid token.`; },
     get TOKEN_EXPIRED(): string { return `${errorPrefix()} Validation error. Token provided is either invalid or has expired. Specify a valid token.`; },
     get INVALID_ENV(): string { return `${errorPrefix()} Initialization failed. Invalid env. Specify a valid env for vault with vaultId %s1.`; },

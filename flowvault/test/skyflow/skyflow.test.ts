@@ -8,6 +8,7 @@ import {
   parameterizedString,
 } from '../../src';
 import VaultController from '../../src/controller/vault';
+import { SDK_NAME, SDK_VERSION } from '../../src/version';
 import { silenceConsole } from '../helpers';
 
 silenceConsole();
@@ -152,7 +153,9 @@ describe('Skyflow facade — log level and credentials', () => {
 
 describe('Skyflow facade — SDK identity', () => {
   it('stamps the FlowVault SDK identity on import', () => {
-    expect(getSdkIdentity()).toEqual({ name: 'skyflow-flowvault-node', version: '1.0.0' });
+    // Read from version.ts so a release bump doesn't break this test.
+    expect(SDK_NAME).toBe('skyflow-flowvault-node');
+    expect(getSdkIdentity()).toEqual({ name: SDK_NAME, version: SDK_VERSION });
   });
 });
 
@@ -186,4 +189,42 @@ describe('Skyflow facade — timeout / retry / vaultUrl config', () => {
     // FlowVault is on skyvault.*, NOT the shared vault.* host.
     expect(client.url).toBe('https://abc-cluster.skyvault.skyflowapis.com');
   });
+});
+
+describe('Skyflow facade — clusterId and vaultUrl validation', () => {
+  const urlOf = (sky: Skyflow, vaultId: string): string =>
+    (sky as unknown as { vaultClients: Record<string, { client: { url: string } }> }).vaultClients[vaultId].client.url;
+
+  it.each(['http://custom.example.com', 'httpsx://evil.host', 'https://skyflow.com@evil.host'])(
+    'rejects vaultUrl %s',
+    (vaultUrl) => {
+      expect(() => new Skyflow({
+        vaultConfigs: [{ ...vaultConfig('v1'), vaultUrl }],
+        logLevel: LogLevel.ERROR,
+      })).toThrow(SkyflowError);
+    },
+  );
+
+  it.each(['attacker.com/', 'attacker.com', 'a@b', 'a:443'])('rejects clusterId %s', (clusterId) => {
+    expect(() => newSkyflowWith(vaultConfig('v1', clusterId))).toThrow(SkyflowError);
+  });
+
+  it('trims whitespace around clusterId when building the URL', () => {
+    const sky = newSkyflowWith(vaultConfig('v1', ' abc-cluster\n'));
+    expect(urlOf(sky, 'v1')).toBe('https://abc-cluster.skyvault.skyflowapis.com');
+  });
+
+  it.each([
+    [Env.PROD, 'https://abc.skyvault.skyflowapis.com'],
+    [Env.SANDBOX, 'https://abc.skyvault.skyflowapis-preview.com'],
+    [Env.DEV, 'https://abc.skyvault.skyflowapis.dev'],
+    [Env.STAGE, 'https://abc.skyvault.skyflowapis.tech'],
+  ])('builds the %s URL on the skyvault host', (env, expected) => {
+    const sky = newSkyflowWith({ ...vaultConfig('v1', 'abc'), env });
+    expect(urlOf(sky, 'v1')).toBe(expected);
+  });
+
+  function newSkyflowWith(config: ReturnType<typeof vaultConfig>): Skyflow {
+    return new Skyflow({ vaultConfigs: [config], logLevel: LogLevel.ERROR });
+  }
 });

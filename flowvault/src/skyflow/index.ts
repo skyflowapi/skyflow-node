@@ -1,6 +1,7 @@
 import {
   BaseSkyflow,
   BaseVaultEntry,
+  buildClusterURL,
   Env,
   MessageType,
   SkyflowConfig,
@@ -21,16 +22,15 @@ setSdkIdentity({ name: SDK_NAME, version: SDK_VERSION });
 // the shared `getVaultURL` (`vault.*`, used by skyvault). All four confirmed.
 function getFlowVaultURL(clusterId: string, env: Env): string {
   switch (env) {
-    case Env.PROD:
-      return `https://${clusterId}.skyvault.skyflowapis.com`;
     case Env.SANDBOX:
-      return `https://${clusterId}.skyvault.skyflowapis-preview.com`;
+      return buildClusterURL(clusterId, 'skyvault.skyflowapis-preview.com');
     case Env.DEV:
-      return `https://${clusterId}.skyvault.skyflowapis.dev`;
+      return buildClusterURL(clusterId, 'skyvault.skyflowapis.dev');
     case Env.STAGE:
-      return `https://${clusterId}.skyvault.skyflowapis.tech`;
+      return buildClusterURL(clusterId, 'skyvault.skyflowapis.tech');
+    case Env.PROD:
     default:
-      return `https://${clusterId}.skyvault.skyflowapis.com`;
+      return buildClusterURL(clusterId, 'skyvault.skyflowapis.com');
   }
 }
 
