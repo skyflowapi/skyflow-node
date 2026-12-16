@@ -105,6 +105,8 @@ const logs = {
         INVALID_VAULT_ID: "Invalid vault config. Vault Id is required.",
         EMPTY_CLUSTER_ID: "Invalid vault config. Cluster Id can not be empty.",
         INVALID_CLUSTER_ID: "Invalid vault config. Cluster Id is required.",
+        INVALID_CLUSTER_ID_FORMAT: "Invalid vault config. Cluster Id must contain only letters, digits and hyphens.",
+        INVALID_VAULT_URL: "Invalid vault config. Vault URL must be a valid https URL.",
         INVALID_ENV: "Invalid vault config. Specify a valid env as Env.",
 
         EMPTY_CONNECTION_ID: "Invalid connection config. Connection ID can not be empty.",

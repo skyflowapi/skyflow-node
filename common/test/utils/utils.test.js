@@ -1,6 +1,6 @@
 /* eslint-disable camelcase */
 import errorMessages from "../../src/error/messages";
-import { Env, getConnectionBaseURL, getVaultURL, validateToken, isValidURL, fillUrlWithPathAndQueryParams, generateSDKMetrics, printLog, getToken, getBearerToken, getBaseUrl, removeSDKVersion, parameterizedString, MessageType, LogLevel, objectToXML } from "../../src/utils";
+import { Env, getConnectionBaseURL, getVaultURL, buildClusterURL, isValidClusterId, validateToken, isValidURL, fillUrlWithPathAndQueryParams, generateSDKMetrics, printLog, getToken, getBearerToken, getBaseUrl, removeSDKVersion, parameterizedString, MessageType, LogLevel, objectToXML } from "../../src/utils";
 import { jwtDecode as jwt_decode } from 'jwt-decode';
 import os from 'os';
 import { generateBearerTokenFromCreds, generateBearerToken } from '../../src/service-account';
@@ -129,6 +129,99 @@ describe('isValidURL', () => {
         // Additional edge case for undefined/null inputs
         expect(isValidURL(undefined)).toBe(false); // Covers the catch block
         expect(isValidURL(null)).toBe(false); // Covers the catch block
+    });
+
+    test.each([
+        'httpsx://evil.host',
+        'https-evil://evil.host',
+        'HTTPSX://evil.host',
+        'ftp://example.com',
+        'javascript:alert(1)',
+        'https://user:pass@example.com',
+        'https://skyflow.com@evil.host',
+        'https://:pass@example.com',
+        '   ',
+    ])('should reject %s', (url) => {
+        expect(isValidURL(url)).toBe(false);
+    });
+
+    test.each([
+        'https://example.com',
+        'HTTPS://EXAMPLE.COM',
+        'https://manage.skyflowapis.com/v1/auth/sa/oauth/token',
+        'https://example.com/api/{param}/value',
+        'https://example.com/api?key=value',
+        'https://example.com:8443/path',
+    ])('should accept %s', (url) => {
+        expect(isValidURL(url)).toBe(true);
+    });
+
+    test('should always return a boolean', () => {
+        expect(typeof isValidURL('')).toBe('boolean');
+        expect(typeof isValidURL(123)).toBe('boolean');
+    });
+});
+
+describe('isValidClusterId', () => {
+    test.each([
+        'abc',
+        'a',
+        'ABC-123',
+        'ebfc9bee4242',
+        ' abc ',
+        'abc\n',
+        'a'.repeat(63),
+    ])('should accept %j', (clusterId) => {
+        expect(isValidClusterId(clusterId)).toBe(true);
+    });
+
+    test.each([
+        '',
+        '   ',
+        'attacker.com/',
+        'attacker.com',
+        'a.b',
+        'a@b',
+        'a?b',
+        'a#b',
+        'a:443',
+        'a b',
+        'a/b',
+        'a\\b',
+        'a_b',
+        '-abc',
+        'abc-',
+        'a'.repeat(64),
+        null,
+        undefined,
+        123,
+    ])('should reject %j', (clusterId) => {
+        expect(isValidClusterId(clusterId)).toBe(false);
+    });
+});
+
+describe('buildClusterURL / URL helpers reject unsafe clusterId', () => {
+    test('buildClusterURL builds a URL on the given domain', () => {
+        expect(buildClusterURL('abc', 'vault.skyflowapis.com')).toBe('https://abc.vault.skyflowapis.com');
+    });
+
+    test('buildClusterURL trims surrounding whitespace', () => {
+        expect(buildClusterURL(' abc\n', 'vault.skyflowapis.com')).toBe('https://abc.vault.skyflowapis.com');
+    });
+
+    test.each(['attacker.com/', 'attacker.com?', 'attacker.com#', 'user@attacker.com', 'attacker.com:443'])(
+        'getVaultURL / getConnectionBaseURL throw for %s instead of building a URL',
+        (clusterId) => {
+            expect(() => getVaultURL(clusterId, Env.PROD)).toThrow(errorMessages.INVALID_CLUSTER_ID_FORMAT);
+            expect(() => getConnectionBaseURL(clusterId, Env.PROD)).toThrow(errorMessages.INVALID_CLUSTER_ID_FORMAT);
+        }
+    );
+
+    test('a built URL always stays on the Skyflow host', () => {
+        for (const env of [Env.PROD, Env.SANDBOX, Env.DEV, Env.STAGE]) {
+            expect(new URL(getVaultURL('abc', env)).hostname.startsWith('abc.vault.skyflowapis')).toBe(true);
+            expect(new URL(getConnectionBaseURL('abc', env)).hostname.startsWith('abc.gateway.skyflowapis')).toBe(true);
+        }
     });
 });
 

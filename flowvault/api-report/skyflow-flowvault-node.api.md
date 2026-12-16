@@ -258,6 +258,9 @@ export const BOOLEAN_STRING: {
 };
 
 // @public
+export function buildClusterURL(clusterId: string, domain: string): string;
+
+// @public
 export class CheckGuardrailsRequest {
     constructor(text: string, fields?: CheckGuardrailsRequestFields);
     // (undocumented)
@@ -289,6 +292,9 @@ export class CheckGuardrailsResponse {
     readonly toxic: boolean | null;
     readonly validation: GuardrailsValidation;
 }
+
+// @public
+export const CLUSTER_ID_REGEX: RegExp;
 
 // @public
 export interface ColumnRedactions {
@@ -951,6 +957,8 @@ export const errorMessages: {
     readonly INVALID_VAULT_ID: string;
     readonly EMPTY_CLUSTER_ID: string;
     readonly INVALID_CLUSTER_ID: string;
+    readonly INVALID_CLUSTER_ID_FORMAT: string;
+    readonly INVALID_VAULT_URL: string;
     readonly INVALID_TOKEN: string;
     readonly TOKEN_EXPIRED: string;
     readonly INVALID_ENV: string;
@@ -1532,7 +1540,10 @@ export function isTokenValid(token: string): boolean;
 export function isValidAPIKey(apiKey: string): boolean;
 
 // @public (undocumented)
-export const isValidURL: (url: string) => boolean | undefined;
+export const isValidClusterId: (clusterId: unknown) => boolean;
+
+// @public
+export const isValidURL: (url: string) => boolean;
 
 // @public (undocumented)
 export const JWT: {
@@ -1698,6 +1709,8 @@ export const logs: {
         INVALID_VAULT_ID: string;
         EMPTY_CLUSTER_ID: string;
         INVALID_CLUSTER_ID: string;
+        INVALID_CLUSTER_ID_FORMAT: string;
+        INVALID_VAULT_URL: string;
         INVALID_ENV: string;
         EMPTY_CONNECTION_ID: string;
         INVALID_CONNECTION_ID: string;

@@ -9,7 +9,7 @@
 // CONTENT_TYPE, HTTP_HEADER, REQUEST (and other consts); printLog, parameterizedString,
 // generateSDKMetrics, getVaultURL, getConnectionBaseURL, getBearerToken, getToken,
 // validateToken, removeSDKVersion, getBaseUrl, fillUrlWithPathAndQueryParams,
-// isValidURL, objectToXML; plus the ISkyflowError, SkyflowRecordError, AuthInfo types.
+// isValidURL, isValidClusterId, buildClusterURL, CLUSTER_ID_REGEX, objectToXML; plus the ISkyflowError, SkyflowRecordError, AuthInfo types.
 export * from "./utils";
 
 // --- Errors ------------------------------------------------------------------

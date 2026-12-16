@@ -1,4 +1,4 @@
-import { CONFIG, Env, isValidURL, LogLevel, MessageType, printLog, API_KEY } from "../utils";
+import { CONFIG, Env, isValidClusterId, isValidURL, LogLevel, MessageType, printLog, API_KEY } from "../utils";
 import SkyflowError from "../error";
 import SKYFLOW_ERROR_CODE from "../error/codes";
 import ConnectionConfig from "../config/connection";
@@ -174,6 +174,23 @@ export const validateCredentialsWithId = (credentials: Credentials, type: string
     }
 };
 
+const validateClusterIdFormat = (clusterId: string, logLevel: LogLevel) => {
+    if (!isValidClusterId(clusterId)) {
+        printLog(logs.errorLogs.INVALID_CLUSTER_ID_FORMAT, MessageType.ERROR, logLevel);
+        throw new SkyflowError(SKYFLOW_ERROR_CODE.INVALID_CLUSTER_ID_FORMAT);
+    }
+};
+
+const validateVaultUrl = (vaultConfig: VaultConfig, logLevel: LogLevel) => {
+    if (vaultConfig?.vaultUrl === undefined) {
+        return;
+    }
+    if (typeof vaultConfig.vaultUrl !== 'string' || !isValidURL(vaultConfig.vaultUrl)) {
+        printLog(logs.errorLogs.INVALID_VAULT_URL, MessageType.ERROR, logLevel);
+        throw new SkyflowError(SKYFLOW_ERROR_CODE.INVALID_VAULT_URL);
+    }
+};
+
 export const validateVaultConfig = (vaultConfig: VaultConfig, logLevel: LogLevel = LogLevel.ERROR) => {
     if (vaultConfig) {
         if (!Object.prototype.hasOwnProperty.call(vaultConfig, 'vaultId')) {
@@ -192,6 +209,8 @@ export const validateVaultConfig = (vaultConfig: VaultConfig, logLevel: LogLevel
             printLog(logs.errorLogs.INVALID_CLUSTER_ID, MessageType.ERROR, logLevel);
             throw new SkyflowError(SKYFLOW_ERROR_CODE.INVALID_CLUSTER_ID, [vaultConfig?.vaultId]);
         }
+        validateClusterIdFormat(vaultConfig.clusterId, logLevel);
+        validateVaultUrl(vaultConfig, logLevel);
         if (vaultConfig?.env && !isEnv(vaultConfig.env)) {
             printLog(logs.errorLogs.INVALID_ENV, MessageType.ERROR, logLevel);
             throw new SkyflowError(SKYFLOW_ERROR_CODE.INVALID_ENV, [vaultConfig?.vaultId]);
@@ -218,6 +237,10 @@ export const validateUpdateVaultConfig = (vaultConfig: VaultConfig, logLevel: Lo
             printLog(logs.errorLogs.INVALID_CLUSTER_ID, MessageType.ERROR, logLevel);
             throw new SkyflowError(SKYFLOW_ERROR_CODE.INVALID_CLUSTER_ID, [vaultConfig?.vaultId]);
         }
+        if (vaultConfig?.clusterId) {
+            validateClusterIdFormat(vaultConfig.clusterId, logLevel);
+        }
+        validateVaultUrl(vaultConfig, logLevel);
         if (vaultConfig?.env && !isEnv(vaultConfig.env)) {
             printLog(logs.errorLogs.INVALID_ENV, MessageType.ERROR, logLevel);
             throw new SkyflowError(SKYFLOW_ERROR_CODE.INVALID_ENV, [vaultConfig?.vaultId]);
