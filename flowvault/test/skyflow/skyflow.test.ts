@@ -8,6 +8,7 @@ import {
   parameterizedString,
 } from '../../src';
 import VaultController from '../../src/controller/vault';
+import { SDK_NAME, SDK_VERSION } from '../../src/version';
 import { silenceConsole } from '../helpers';
 
 silenceConsole();
@@ -152,7 +153,9 @@ describe('Skyflow facade — log level and credentials', () => {
 
 describe('Skyflow facade — SDK identity', () => {
   it('stamps the FlowVault SDK identity on import', () => {
-    expect(getSdkIdentity()).toEqual({ name: 'skyflow-flowvault-node', version: '1.0.0' });
+    // Read from version.ts so a release bump doesn't break this test.
+    expect(SDK_NAME).toBe('skyflow-flowvault-node');
+    expect(getSdkIdentity()).toEqual({ name: SDK_NAME, version: SDK_VERSION });
   });
 });
 
