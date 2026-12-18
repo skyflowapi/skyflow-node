@@ -1527,6 +1527,7 @@ Most first-run problems come from configuration mismatches. Every error thrown b
 |---|---|---|
 | `npm install skyflow-node` fails | Unsupported Node version | Requires Node v12.22.12 or above. |
 | Connection/DNS failures, or 404 on every call | Wrong `clusterId` | `clusterId` is the first segment of your vault URL: `https://{clusterId}.vault.skyflowapis.com`. |
+| `Initialization failed. Invalid cluster ID. Cluster Id must contain only letters, digits and hyphens ...` | `clusterId` contains more than the cluster ID, such as a full hostname, a URL, or a `.`, `/`, `:`, or `_` character | Set `clusterId` to the first segment of your vault URL only. A cluster ID has 1–63 letters, digits, and hyphens, and doesn't start or end with a hyphen. |
 | Requests hit the wrong host / unexpected auth failures | Wrong `env` | Match `env` to where your vault runs (`Env.PROD`, `Env.SANDBOX`, `Env.DEV`, `Env.STAGE`). |
 | `401 Unauthorized` | Invalid or expired credentials | Verify your API key or service-account credentials. Regenerate if needed. |
 | `403 Forbidden` | Service account lacks permission | Grant the service account a role with the required permissions, or use a [scoped token](#generate-bearer-tokens-scoped-to-certain-roles). |
