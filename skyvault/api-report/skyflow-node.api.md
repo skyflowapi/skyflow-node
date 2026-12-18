@@ -86,6 +86,7 @@ export interface ConnectionConfig {
     connectionUrl: string;
     // (undocumented)
     credentials?: Credentials;
+    timeout?: number;
 }
 
 // @public (undocumented)

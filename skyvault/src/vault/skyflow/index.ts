@@ -101,6 +101,7 @@ class Skyflow extends BaseSkyflow<VaultEntry> {
       this.commonCredentials,
       this.logLevel,
     );
+    client.timeout = config.timeout;
     const connectionController = new ConnectionController(client);
     printLog(
       parameterizedString(logs.infoLogs.CONNECTION_CONTROLLER_INITIALIZED, [config.connectionId]),
@@ -132,6 +133,7 @@ class Skyflow extends BaseSkyflow<VaultEntry> {
       this.commonCredentials,
       this.logLevel,
     );
+    existing.client.timeout = updatedConfig.timeout;
   }
 
   getConnectionConfig(connectionId: string): ConnectionConfig {
