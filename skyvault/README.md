@@ -1100,8 +1100,11 @@ const connectionConfig: ConnectionConfig = {
   connectionId: '<CONNECTION_ID>',     // required: unique connection identifier
   connectionUrl: '<CONNECTION_URL>',   // required: gateway URL for this connection
   // credentials: connectionCredentials // optional: per-connection credentials; overrides skyflowCredentials
+  // timeout: 30,                       // optional: per-request timeout in seconds for invoke calls
 };
 ```
+
+Set `timeout` to stop waiting on a connection that responds slowly. It must be a positive number of seconds, no greater than 2147483.647, and can include fractions such as `2.5`. When an `invoke` call takes longer, the SDK cancels the request and throws a `SkyflowError` with HTTP code 408. Without `timeout`, the SDK sets no timeout of its own. An invalid `timeout` makes client initialization, `addConnectionConfig()`, or `updateConnectionConfig()` throw a `SkyflowError` with HTTP code 400. Calling `updateConnectionConfig()` without `timeout` keeps the connection's current timeout.
 
 ### Invoke a connection
 
@@ -1194,6 +1197,8 @@ The SDK accepts one of several types of credentials object.
 
 5. **Environment variables**
    If no credentials are explicitly provided, the SDK automatically looks for the SKYFLOW_CREDENTIALS environment variable. Use to avoid hardcoding credentials in source code. This variable must return an object like one of the examples above.
+
+   The SDK also reads `SKYFLOW_CREDENTIALS` from a `.env` file in the working directory, and a value set in the process environment takes precedence. The SDK doesn't load the file's other values into `process.env`. If your application needs them, load them yourself, for example with the `dotenv` package.
 
 > [!NOTE]
 > Only one type of credential can be used at a time. If multiple credentials are provided, the last one added will take precedence.
@@ -1413,7 +1418,7 @@ const skyflowClient = new Skyflow(skyflowConfig);
 
 **Runtime configuration changes are not concurrency-safe.** Methods that mutate client state at runtime — `addVaultConfig`, `updateVaultConfig`, `removeVaultConfig`, the `*ConnectionConfig` methods, and `updateSkyflowCredentials` — should be called during setup, not concurrently with in-flight requests. Once configured, the client is safe to reuse across concurrent calls.
 
-**Timeouts and retries.** The SDK does not currently expose request timeout or automatic-retry configuration. Wrap your SDK calls with your own timeout/retry logic at the application layer if needed.
+**Timeouts and retries.** To limit how long a connection `invoke` call waits, set `timeout` on its `ConnectionConfig` (see [Configure a connection](#configure-a-connection)). The SDK doesn't expose timeout configuration for other calls or retry requests automatically. Wrap those calls with your own timeout and retry logic at the application layer if needed.
 
 ## Logging
 
