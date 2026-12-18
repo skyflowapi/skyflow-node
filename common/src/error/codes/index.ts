@@ -39,6 +39,8 @@ const _SKYFLOW_ERROR_CODE = {
     EMPTY_CONNECTION_ID_VALIDATION: { httpCode: 400, message: errorMessages.EMPTY_CONNECTION_ID_VALIDATION },
     EMPTY_CONNECTION_URL: { httpCode: 400, message: errorMessages.EMPTY_CONNECTION_URL },
     INVALID_CONNECTION_URL: { httpCode: 400, message: errorMessages.INVALID_CONNECTION_URL },
+    INVALID_CONNECTION_TIMEOUT: { httpCode: 400, message: errorMessages.INVALID_CONNECTION_TIMEOUT },
+    INVOKE_CONNECTION_TIMED_OUT: { httpCode: 408, message: errorMessages.INVOKE_CONNECTION_TIMED_OUT },
     
     VAULT_ID_EXITS_IN_CONFIG_LIST: { httpCode: 400, message: errorMessages.VAULT_ID_EXITS_IN_CONFIG_LIST },
     CONNECTION_ID_EXITS_IN_CONFIG_LIST: { httpCode: 400, message: errorMessages.CONNECTION_ID_EXITS_IN_CONFIG_LIST },

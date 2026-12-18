@@ -114,6 +114,7 @@ const logs = {
         EMPTY_CONNECTION_URL: "Invalid connection config. Connection URL  can not be empty.",
         INVALID_CONNECTION_URL: "Invalid connection config. Connection URL is required.",
         INVALID_CONNECTION_URL_TYPE: "ERROR: [Skyflow] Invalid connection config. Connection URL is not a valid URL.",
+        INVALID_CONNECTION_TIMEOUT: "Invalid connection config. Timeout must be a positive number of seconds, no greater than 2147483.647.",
 
         EMPTY_CREDENTIALS_PATH: "Invalid credentials. Credentials path can not be empty.",
         EMPTY_CREDENTIALS_STRING: "Invalid credentials. Credentials string can not be empty.",
@@ -214,6 +215,9 @@ const logs = {
         DEIDENTIFY_FILE_REQUEST_REJECTED: "DeIdentify file request resulted in failure.",
         OUTPUT_DIRECTORY_NOT_CREATED: "Could not create output directory %s1.",
         OUTPUT_FILE_NOT_WRITTEN: "Could not write processed output to %s1.",
+        OUTPUT_FILE_OUTSIDE_DIRECTORY: "Refused to write processed output to %s1 because it resolves outside the output directory.",
+        INVOKE_CONNECTION_TIMED_OUT: "Invoke connection request timed out after %s1 seconds.",
+        INVALID_UPLOAD_URL: "File upload skipped. The upload URL returned by the vault is not a valid https URL.",
         REIDENTIFY_FILE_REQUEST_NULL: "Invalid %s1 request. ReidentifyFile request can not be null.",
         INVALID_DATA_SOURCE_IN_REIDENTIFY_FILE: "Invalid %s1 request. The dataSource field is required. Specify BASE64 or PRESIGNED_URL.",
         INVALID_VALUE_IN_REIDENTIFY_FILE: "Invalid %s1 request. The value field is required and must be a non-empty string. Specify the base64 content or presigned URL of the file.",

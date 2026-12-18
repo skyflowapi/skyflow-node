@@ -10,6 +10,7 @@ import {
   removeSDKVersion,
   SkyflowError,
   logs,
+  isValidURL,
 } from 'skyflow-common';
 import VaultClient from '../../client';
 import { FlowVaultOptions } from '../../model/options/base';
@@ -779,6 +780,14 @@ class VaultController {
         if (typeof signedUrl !== 'string' || signedUrl.length === 0) {
           // No signed URL returned for this column -> SKIPPED, no error
           // (matches the Python flowvault SDK).
+          return result;
+        }
+        // The signed URL comes from the response: only send file bytes to an https URL
+        // without embedded credentials.
+        if (!isValidURL(signedUrl)) {
+          printLog(logs.errorLogs.INVALID_UPLOAD_URL, MessageType.ERROR, this.logLevel);
+          result.uploadStatus = 'FAILED';
+          result.error = logs.errorLogs.INVALID_UPLOAD_URL;
           return result;
         }
         try {
