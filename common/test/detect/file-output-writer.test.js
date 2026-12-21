@@ -37,6 +37,16 @@ describe('outputFileName', () => {
         expect(outputFileName('notes', { processedFile: 'x', processedFileType: null, processedFileExtension: null }, used)).toBe('processed-notes.bin');
         expect(outputFileName('notes', { processedFile: 'x', processedFileType: null, processedFileExtension: null }, used)).toBe('processed-notes.5.bin');
     });
+
+    it('does not reuse a name when distinct types sanitize to the same suffix', () => {
+        const used = new Set();
+        const out = (type) => outputFileName('notes', { processedFile: 'x', processedFileType: type, processedFileExtension: 'txt' }, used);
+        expect(out('A/B')).toBe('processed-notes.txt');
+        expect(out('AB')).toBe('processed-notes.ab.txt');
+        expect(out('A.B')).toBe('processed-notes.ab.1.txt');
+        expect(out('a b')).toBe('processed-notes.ab.2.txt');
+        expect(used.size).toBe(4);
+    });
 });
 
 describe('sanitizeFileType', () => {

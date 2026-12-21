@@ -793,6 +793,10 @@ class VaultController {
         try {
           const putResponse = await fetch(signedUrl, {
             method: 'PUT',
+            // Never follow redirects: a 3xx could resend the file bytes to an
+            // http:// or other unvalidated URL. 'manual' (not 'error') so it also
+            // works on Cloudflare Workers; a 3xx is then a non-ok response -> FAILED.
+            redirect: 'manual',
             headers: { 'Content-Type': column.contentType },
             body: column.bytes,
           });

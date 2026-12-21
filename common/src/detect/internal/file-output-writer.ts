@@ -61,7 +61,14 @@ export function outputFileName(base: string, output: FileOutput, used: Set<strin
         : `${PROCESSED_FILE_NAME_PREFIX}${base}`;
     let name = `${stem}.${extension}`;
     if (used.has(name)) {
-        name = `${stem}.${type.length === 0 ? String(used.size) : type}.${extension}`;
+        // Sanitizing can map distinct types to the same suffix (A/B, AB, A.B -> ab),
+        // so keep adding a counter until the name is unused.
+        const disambiguator = type.length === 0 ? String(used.size) : type;
+        name = `${stem}.${disambiguator}.${extension}`;
+        let suffix = 1;
+        while (used.has(name)) {
+            name = `${stem}.${disambiguator}.${suffix++}.${extension}`;
+        }
     }
     used.add(name);
     return name;

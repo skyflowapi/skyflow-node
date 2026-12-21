@@ -65,6 +65,8 @@ describe('VaultController.uploadFiles', () => {
     const [url, init] = fetchMock.mock.calls[0];
     expect(url).toBe('https://signed/doc');
     expect(init.method).toBe('PUT');
+    // Redirects must not be followed (could downgrade to http).
+    expect(init.redirect).toBe('manual');
     expect(init.headers.Authorization).toBeUndefined();
     expect(init.headers['Content-Type']).toBe('image/png');
     expect(Buffer.from(init.body).toString()).toBe('file-bytes');
