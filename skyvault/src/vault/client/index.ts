@@ -34,7 +34,7 @@ class VaultClient {
 
     updateTriggered: boolean = false;
 
-    /** Per-request timeout in seconds for invoke connection calls; undefined for the default. */
+    /** Per-request timeout in seconds for invoke connection calls; undefined for the 60 second default. */
     timeout?: number;
 
     constructor(url: string, vaultId: string, individualCredentials?: Credentials, skyflowCredentials?: Credentials, logLevel?: LogLevel) {

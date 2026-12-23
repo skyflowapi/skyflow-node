@@ -1923,14 +1923,14 @@ describe("ConnectionController invoke timeout", () => {
         validateInvokeConnectionRequest.mockImplementation(jest.fn());
     });
 
-    it("adds no timeout signal when none is configured", async () => {
+    it("uses a 60 second timeout when none is configured", async () => {
         const timeoutSpy = jest.spyOn(AbortSignal, "timeout");
         global.fetch = jest.fn().mockResolvedValue(okResponse(jest.fn().mockResolvedValue({ ok: 1 })));
 
         await connectionController.invoke(request);
 
-        expect(timeoutSpy).not.toHaveBeenCalled();
-        expect(global.fetch.mock.calls[0][1].signal).toBeUndefined();
+        expect(timeoutSpy).toHaveBeenCalledWith(60000);
+        expect(global.fetch.mock.calls[0][1].signal).toBe(timeoutSpy.mock.results[0].value);
     });
 
     it("uses the timeout configured on the client", async () => {
@@ -1971,14 +1971,25 @@ describe("ConnectionController invoke timeout", () => {
         expect(mockClient.failureResponse).not.toHaveBeenCalled();
     });
 
-    it("keeps the existing failure path for a TimeoutError when no timeout is configured", async () => {
-        const timeoutError = new DOMException("timed out", "TimeoutError");
-        global.fetch = jest.fn().mockRejectedValue(timeoutError);
+    it("rejects with a 408 SkyflowError naming the 60 second default when no timeout is configured", async () => {
+        global.fetch = jest.fn().mockRejectedValue(new DOMException("timed out", "TimeoutError"));
+
+        const error = await connectionController.invoke(request).catch((e) => e);
+
+        expect(error).toBeInstanceOf(SkyflowError);
+        expect(error.error.httpCode).toBe(408);
+        expect(error.message).toContain("60 seconds");
+        expect(mockClient.failureResponse).not.toHaveBeenCalled();
+    });
+
+    it("keeps the existing failure path for errors other than a timeout", async () => {
+        const networkError = new TypeError("fetch failed");
+        global.fetch = jest.fn().mockRejectedValue(networkError);
 
         const error = await connectionController.invoke(request).catch((e) => e);
 
         expect(error.message).toBe("Failure");
-        expect(mockClient.failureResponse).toHaveBeenCalledWith(timeoutError);
+        expect(mockClient.failureResponse).toHaveBeenCalledWith(networkError);
     });
 
     it("rejects with a timeout instead of resolving when the timeout fires while reading the body", async () => {

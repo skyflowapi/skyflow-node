@@ -27,6 +27,9 @@ import { SKYFLOW_ERROR_CODE } from "skyflow-common";
 /** Error name fetch rejects with when an AbortSignal.timeout() signal fires. */
 const TIMEOUT_ERROR_NAME = "TimeoutError";
 
+/** Timeout in seconds for invoke connection calls when the connection config sets none. */
+const DEFAULT_CONNECTION_TIMEOUT_SECONDS = 60;
+
 class ConnectionController {
   private client: VaultClient;
 
@@ -241,12 +244,10 @@ class ConnectionController {
             requestHeaders[SDK.METRICS_HEADER_KEY] =
               JSON.stringify(generateSDKMetrics());
 
-            // No SDK timeout unless the caller configured one; fetch's own limits apply otherwise.
-            const timeoutInSeconds = this.client.timeout;
-            const signal =
-              timeoutInSeconds === undefined
-                ? undefined
-                : AbortSignal.timeout(Math.ceil(timeoutInSeconds * 1000));
+            // Bounds the whole call, including reading the response body.
+            const timeoutInSeconds =
+              this.client.timeout ?? DEFAULT_CONNECTION_TIMEOUT_SECONDS;
+            const signal = AbortSignal.timeout(Math.ceil(timeoutInSeconds * 1000));
             fetch(filledUrl, {
               method: invokeRequest.method || RequestMethod.POST,
               body: body,
@@ -256,7 +257,7 @@ class ConnectionController {
               .then(async (response) => {
                 const body = await this.parseResponseBody(response);
                 // parseResponseBody swallows read errors, so surface a timeout hit mid-body here.
-                if (signal?.aborted) {
+                if (signal.aborted) {
                   throw signal.reason;
                 }
 
@@ -293,7 +294,7 @@ class ConnectionController {
                 resolve(invokeConnectionResponse);
               })
               .catch((err) => {
-                if (signal !== undefined && err?.name === TIMEOUT_ERROR_NAME) {
+                if (err?.name === TIMEOUT_ERROR_NAME) {
                   printLog(
                     parameterizedString(
                       logs.errorLogs.INVOKE_CONNECTION_TIMED_OUT,
