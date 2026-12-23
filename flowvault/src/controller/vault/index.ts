@@ -10,6 +10,7 @@ import {
   removeSDKVersion,
   SkyflowError,
   logs,
+  isValidURL,
 } from 'skyflow-common';
 import VaultClient from '../../client';
 import { FlowVaultOptions } from '../../model/options/base';
@@ -781,9 +782,21 @@ class VaultController {
           // (matches the Python flowvault SDK).
           return result;
         }
+        // The signed URL comes from the response: only send file bytes to an https URL
+        // without embedded credentials.
+        if (!isValidURL(signedUrl)) {
+          printLog(logs.errorLogs.INVALID_UPLOAD_URL, MessageType.ERROR, this.logLevel);
+          result.uploadStatus = 'FAILED';
+          result.error = logs.errorLogs.INVALID_UPLOAD_URL;
+          return result;
+        }
         try {
           const putResponse = await fetch(signedUrl, {
             method: 'PUT',
+            // Never follow redirects: a 3xx could resend the file bytes to an
+            // http:// or other unvalidated URL. 'manual' (not 'error') so it also
+            // works on Cloudflare Workers; a 3xx is then a non-ok response -> FAILED.
+            redirect: 'manual',
             headers: { 'Content-Type': column.contentType },
             body: column.bytes,
           });

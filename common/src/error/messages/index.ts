@@ -40,6 +40,8 @@ const errorMessages = {
     get INVALID_CONNECTION_ID(): string { return `${errorPrefix()} Initialization failed. Invalid connection ID. Specify connection Id as a string.`; },
     get EMPTY_CONNECTION_URL(): string { return `${errorPrefix()} Initialization failed. Invalid connection URL. Specify a valid connection Url.`; },
     get INVALID_CONNECTION_URL(): string { return `${errorPrefix()} Initialization failed. Invalid connection URL. Specify connection Url as a valid url.`; },
+    get INVALID_CONNECTION_TIMEOUT(): string { return `${errorPrefix()} Initialization failed. Invalid connection timeout. Specify timeout as a positive number of seconds, no greater than 2147483.647.`; },
+    get INVOKE_CONNECTION_TIMED_OUT(): string { return `${errorPrefix()} Invoke connection request timed out after %s1 seconds.`; },
 
     get VAULT_ID_EXITS_IN_CONFIG_LIST(): string { return `${errorPrefix()} Validation error. %s1 already exists in the config list. Specify a new vaultId.`; },
     get CONNECTION_ID_EXITS_IN_CONFIG_LIST(): string { return `${errorPrefix()} Validation error. %s1 already exists in the config list. Specify a new vaultId.`; },

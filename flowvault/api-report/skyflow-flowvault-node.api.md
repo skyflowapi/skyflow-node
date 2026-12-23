@@ -322,6 +322,7 @@ export interface ConnectionConfig {
     connectionUrl: string;
     // (undocumented)
     credentials?: Credentials;
+    timeout?: number;
 }
 
 // @public (undocumented)
@@ -980,6 +981,8 @@ export const errorMessages: {
     readonly INVALID_CONNECTION_ID: string;
     readonly EMPTY_CONNECTION_URL: string;
     readonly INVALID_CONNECTION_URL: string;
+    readonly INVALID_CONNECTION_TIMEOUT: string;
+    readonly INVOKE_CONNECTION_TIMED_OUT: string;
     readonly VAULT_ID_EXITS_IN_CONFIG_LIST: string;
     readonly CONNECTION_ID_EXITS_IN_CONFIG_LIST: string;
     readonly VAULT_ID_NOT_IN_CONFIG_LIST: string;
@@ -1717,6 +1720,7 @@ export const logs: {
         EMPTY_CONNECTION_URL: string;
         INVALID_CONNECTION_URL: string;
         INVALID_CONNECTION_URL_TYPE: string;
+        INVALID_CONNECTION_TIMEOUT: string;
         EMPTY_CREDENTIALS_PATH: string;
         EMPTY_CREDENTIALS_STRING: string;
         EMPTY_TOKEN_VALUE: string;
@@ -1804,6 +1808,9 @@ export const logs: {
         DEIDENTIFY_FILE_REQUEST_REJECTED: string;
         OUTPUT_DIRECTORY_NOT_CREATED: string;
         OUTPUT_FILE_NOT_WRITTEN: string;
+        OUTPUT_FILE_OUTSIDE_DIRECTORY: string;
+        INVOKE_CONNECTION_TIMED_OUT: string;
+        INVALID_UPLOAD_URL: string;
         REIDENTIFY_FILE_REQUEST_NULL: string;
         INVALID_DATA_SOURCE_IN_REIDENTIFY_FILE: string;
         INVALID_VALUE_IN_REIDENTIFY_FILE: string;

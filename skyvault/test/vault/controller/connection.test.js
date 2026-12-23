@@ -1891,3 +1891,120 @@ describe("ConnectionController Tests", () => {
         expect(fetchCall.headers["Content-Type"]).toBe("application/json");
     });
 });
+
+describe("ConnectionController invoke timeout", () => {
+    let mockClient;
+    let connectionController;
+    const request = {
+        body: { data: "sample" },
+        method: RequestMethod.POST,
+        headers: { "Content-Type": "application/json" },
+    };
+    const okResponse = (json) => ({
+        ok: true,
+        status: 200,
+        headers: { get: jest.fn((key) => (key === "content-type" ? "application/json" : null)) },
+        json,
+    });
+
+    beforeEach(() => {
+        jest.clearAllMocks();
+        jest.restoreAllMocks();
+        mockClient = {
+            getLogLevel: jest.fn().mockReturnValue(LogLevel.ERROR),
+            getCredentials: jest.fn().mockReturnValue({ apiKey: "test-key" }),
+            url: "https://api.example.com",
+            failureResponse: jest.fn().mockRejectedValue(new Error("Failure")),
+        };
+        connectionController = new ConnectionController(mockClient);
+        getBearerToken.mockResolvedValue({ key: "bearer_token" });
+        fillUrlWithPathAndQueryParams.mockReturnValue("https://api.example.com/resource");
+        generateSDKMetrics.mockReturnValue({ metric: "value" });
+        validateInvokeConnectionRequest.mockImplementation(jest.fn());
+    });
+
+    it("uses a 60 second timeout when none is configured", async () => {
+        const timeoutSpy = jest.spyOn(AbortSignal, "timeout");
+        global.fetch = jest.fn().mockResolvedValue(okResponse(jest.fn().mockResolvedValue({ ok: 1 })));
+
+        await connectionController.invoke(request);
+
+        expect(timeoutSpy).toHaveBeenCalledWith(60000);
+        expect(global.fetch.mock.calls[0][1].signal).toBe(timeoutSpy.mock.results[0].value);
+    });
+
+    it("uses the timeout configured on the client", async () => {
+        const timeoutSpy = jest.spyOn(AbortSignal, "timeout");
+        mockClient.timeout = 5;
+        global.fetch = jest.fn().mockResolvedValue(okResponse(jest.fn().mockResolvedValue({ ok: 1 })));
+
+        await connectionController.invoke(request);
+
+        expect(timeoutSpy).toHaveBeenCalledWith(5000);
+        expect(global.fetch.mock.calls[0][1].signal).toBeInstanceOf(AbortSignal);
+    });
+
+    it.each([
+        [0.0015, 2],
+        [1.0015, 1002],
+        [2147483.647, 2147483647],
+    ])("rounds a %p second timeout up to %p whole milliseconds", async (timeout, expectedMs) => {
+        const timeoutSpy = jest.spyOn(AbortSignal, "timeout");
+        mockClient.timeout = timeout;
+        global.fetch = jest.fn().mockResolvedValue(okResponse(jest.fn().mockResolvedValue({ ok: 1 })));
+
+        const response = await connectionController.invoke(request);
+
+        expect(timeoutSpy).toHaveBeenCalledWith(expectedMs);
+        expect(response.data).toEqual({ ok: 1 });
+    });
+
+    it("rejects with a 408 SkyflowError when the configured timeout fires", async () => {
+        mockClient.timeout = 2;
+        global.fetch = jest.fn().mockRejectedValue(new DOMException("timed out", "TimeoutError"));
+
+        const error = await connectionController.invoke(request).catch((e) => e);
+
+        expect(error).toBeInstanceOf(SkyflowError);
+        expect(error.error.httpCode).toBe(408);
+        expect(error.message).toContain("2 seconds");
+        expect(mockClient.failureResponse).not.toHaveBeenCalled();
+    });
+
+    it("rejects with a 408 SkyflowError naming the 60 second default when no timeout is configured", async () => {
+        global.fetch = jest.fn().mockRejectedValue(new DOMException("timed out", "TimeoutError"));
+
+        const error = await connectionController.invoke(request).catch((e) => e);
+
+        expect(error).toBeInstanceOf(SkyflowError);
+        expect(error.error.httpCode).toBe(408);
+        expect(error.message).toContain("60 seconds");
+        expect(mockClient.failureResponse).not.toHaveBeenCalled();
+    });
+
+    it("keeps the existing failure path for errors other than a timeout", async () => {
+        const networkError = new TypeError("fetch failed");
+        global.fetch = jest.fn().mockRejectedValue(networkError);
+
+        const error = await connectionController.invoke(request).catch((e) => e);
+
+        expect(error.message).toBe("Failure");
+        expect(mockClient.failureResponse).toHaveBeenCalledWith(networkError);
+    });
+
+    it("rejects with a timeout instead of resolving when the timeout fires while reading the body", async () => {
+        mockClient.timeout = 1;
+        const controller = new AbortController();
+        jest.spyOn(AbortSignal, "timeout").mockReturnValue(controller.signal);
+        const json = jest.fn().mockImplementation(async () => {
+            controller.abort(new DOMException("timed out", "TimeoutError"));
+            throw new DOMException("timed out", "TimeoutError");
+        });
+        global.fetch = jest.fn().mockResolvedValue({ ...okResponse(json), text: jest.fn().mockRejectedValue(new Error("aborted")) });
+
+        const error = await connectionController.invoke(request).catch((e) => e);
+
+        expect(error).toBeInstanceOf(SkyflowError);
+        expect(error.error.httpCode).toBe(408);
+    });
+});

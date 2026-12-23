@@ -364,6 +364,8 @@ export const validateConnectionConfig = (connectionConfig: ConnectionConfig, log
             throw new SkyflowError(SKYFLOW_ERROR_CODE.INVALID_CONNECTION_URL);
         }
 
+        validateConnectionTimeout(connectionConfig.timeout, logLevel);
+
         if (connectionConfig?.credentials) {
             validateCredentialsWithId(connectionConfig.credentials, CONFIG.CONNECTION, CONFIG.CONNECTION_ID, connectionConfig.connectionId, logLevel);
         }
@@ -394,10 +396,30 @@ export const validateUpdateConnectionConfig = (connectionConfig: ConnectionConfi
             throw new SkyflowError(SKYFLOW_ERROR_CODE.INVALID_CONNECTION_URL);
         }
 
+        validateConnectionTimeout(connectionConfig.timeout, logLevel);
+
         if (connectionConfig?.credentials) {
             validateCredentialsWithId(connectionConfig.credentials, CONFIG.CONNECTION, CONFIG.CONNECTION_ID, connectionConfig.connectionId, logLevel);
         }
     } else {
         throw new SkyflowError(SKYFLOW_ERROR_CODE.EMPTY_CONNECTION_CONFIG)
+    }
+};
+
+/** Largest delay setTimeout/AbortSignal.timeout accept without overflowing (2^31 - 1 ms). */
+const MAX_TIMEOUT_MS = 2_147_483_647;
+
+const validateConnectionTimeout = (timeout: unknown, logLevel: LogLevel) => {
+    if (timeout === undefined) {
+        return;
+    }
+    if (
+        typeof timeout !== 'number' ||
+        !Number.isFinite(timeout) ||
+        timeout <= 0 ||
+        Math.ceil(timeout * 1000) > MAX_TIMEOUT_MS
+    ) {
+        printLog(logs.errorLogs.INVALID_CONNECTION_TIMEOUT, MessageType.ERROR, logLevel);
+        throw new SkyflowError(SKYFLOW_ERROR_CODE.INVALID_CONNECTION_TIMEOUT);
     }
 };

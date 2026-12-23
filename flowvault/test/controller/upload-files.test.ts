@@ -65,6 +65,8 @@ describe('VaultController.uploadFiles', () => {
     const [url, init] = fetchMock.mock.calls[0];
     expect(url).toBe('https://signed/doc');
     expect(init.method).toBe('PUT');
+    // Redirects must not be followed (could downgrade to http).
+    expect(init.redirect).toBe('manual');
     expect(init.headers.Authorization).toBeUndefined();
     expect(init.headers['Content-Type']).toBe('image/png');
     expect(Buffer.from(init.body).toString()).toBe('file-bytes');
@@ -132,6 +134,28 @@ describe('VaultController.uploadFiles', () => {
     );
     const [, init] = fetchMock.mock.calls[0];
     expect(init.headers['Content-Type']).toBe('application/octet-stream');
+  });
+
+  it.each([
+    'http://signed/resume',
+    'file:///etc/passwd',
+    'https://user:pass@signed/resume',
+    'https://skyflow.com@evil.host/resume',
+    'not a url',
+  ])('FAILED without sending the file when the signed URL is unsafe: %s', async (signedUrl) => {
+    const uploadFiles = resourceMethod({
+      records: [{ skyflowID: 'id1', tableName: 't', data: { resume: signedUrl }, httpCode: 200 }],
+    });
+    const controller = new VaultController(makeFakeClient({ files: { uploadFiles } }));
+
+    const resp = await controller.uploadFiles(
+      new UploadFilesRequest([{ tableName: 't', columns: [{ column: 'resume', base64: 'aGk=', fileName: 'r.pdf' }] }]),
+    );
+
+    expect(fetchMock).not.toHaveBeenCalled();
+    const col = resp.records[0].columns[0];
+    expect(col.uploadStatus).toBe('FAILED');
+    expect(col.error).toContain('not a valid https URL');
   });
 
   it('FAILED when the signed-URL PUT responds not-ok', async () => {
