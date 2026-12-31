@@ -146,6 +146,40 @@ describe('writeOutputs', () => {
         expect(fs.existsSync(path.join(tmpDir, 'a', 'escape.txt'))).toBe(false);
     });
 
+    test('replaces an existing regular file, dropping its old contents', async () => {
+        const target = path.join(tmpDir, 'processed-notes.txt');
+        fs.writeFileSync(target, 'much longer old contents');
+        await writeOutputs(
+            [{ processedFile: b64('new'), processedFileType: 'REDACTED_FILE', processedFileExtension: DeidentifyFileDataFormat.TXT }],
+            DeidentifySourceType.BASE64,
+            'notes.txt',
+            tmpDir,
+        );
+        expect(fs.readFileSync(target, 'utf8')).toBe('new');
+    });
+
+    // O_NOFOLLOW doesn't exist on Windows.
+    (process.platform === 'win32' ? test.skip : test).each([
+        ['an existing file', true],
+        ['a missing file', false],
+    ])('refuses to write through a symlink to %s', async (_, exists) => {
+        const out = path.join(tmpDir, 'out');
+        const linked = path.join(tmpDir, 'linked.txt');
+        fs.mkdirSync(out);
+        if (exists) fs.writeFileSync(linked, 'original');
+        fs.symlinkSync(linked, path.join(out, 'processed-notes.txt'));
+        await expect(
+            writeOutputs(
+                [{ processedFile: b64('x'), processedFileType: 'REDACTED_FILE', processedFileExtension: DeidentifyFileDataFormat.TXT }],
+                DeidentifySourceType.BASE64,
+                'notes.txt',
+                out,
+            ),
+        ).rejects.toBeInstanceOf(SkyflowError);
+        expect(fs.existsSync(linked)).toBe(exists);
+        if (exists) expect(fs.readFileSync(linked, 'utf8')).toBe('original');
+    });
+
     test('throws a SkyflowError when the directory cannot be created', async () => {
         const blocker = path.join(tmpDir, 'file-not-dir');
         fs.writeFileSync(blocker, 'x');

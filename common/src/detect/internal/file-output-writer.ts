@@ -74,6 +74,15 @@ export function outputFileName(base: string, output: FileOutput, used: Set<strin
     return name;
 }
 
+/**
+ * Creates or replaces the file, but fails rather than follow a symbolic link that already sits at the
+ * output name. O_NOFOLLOW is absent on Windows.
+ */
+function writeFileNoFollow(target: string, data: Buffer): Promise<void> {
+    const { O_WRONLY, O_CREAT, O_TRUNC, O_NOFOLLOW } = fs.constants;
+    return fs.promises.writeFile(target, data, { flag: O_WRONLY | O_CREAT | O_TRUNC | (O_NOFOLLOW ?? 0) });
+}
+
 function writeFailure(log: string, target: string, logLevel: LogLevel): SkyflowError {
     printLog(parameterizedString(log, target), MessageType.ERROR, logLevel);
     return new SkyflowError(SKYFLOW_ERROR_CODE.FAILED_TO_WRITE_OUTPUT_FILE, [target]);
@@ -127,7 +136,7 @@ export async function writeOutputs(
             throw new SkyflowError(SKYFLOW_ERROR_CODE.FAILED_TO_WRITE_OUTPUT_FILE, [target]);
         }
         try {
-            await fs.promises.writeFile(target, Buffer.from(output.processedFile, ENCODING_TYPE.BASE64));
+            await writeFileNoFollow(target, Buffer.from(output.processedFile, ENCODING_TYPE.BASE64));
         } catch (_e) {
             throw writeFailure(logs.errorLogs.OUTPUT_FILE_NOT_WRITTEN, target, logLevel);
         }

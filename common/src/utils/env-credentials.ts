@@ -7,16 +7,16 @@ import process from "process";
  * `process.env`. The SDK must not change the host process environment: a stray `.env` key such as
  * NODE_TLS_REJECT_UNAUTHORIZED or HTTPS_PROXY would otherwise affect every request the application makes.
  */
-function readDotenvCredentials(): string | undefined {
+function readDotenv(): { credentials?: string; otherKeys: string[] } {
     try {
-        const parsed = dotenv.config({ processEnv: {} }).parsed;
-        return parsed?.SKYFLOW_CREDENTIALS;
+        const { SKYFLOW_CREDENTIALS: credentials, ...others } = dotenv.config({ processEnv: {} }).parsed ?? {};
+        return { credentials, otherKeys: Object.keys(others) };
     } catch (_e) {
-        return undefined;
+        return { otherKeys: [] };
     }
 }
 
-const DOTENV_SKYFLOW_CREDENTIALS = readDotenvCredentials();
+const DOTENV = readDotenv();
 
 /**
  * @returns SKYFLOW_CREDENTIALS from the process environment, falling back to the `.env` file. A value set
@@ -26,5 +26,14 @@ const DOTENV_SKYFLOW_CREDENTIALS = readDotenvCredentials();
 export function getEnvCredentials(): string | undefined {
     return process.env.SKYFLOW_CREDENTIALS !== undefined
         ? process.env.SKYFLOW_CREDENTIALS
-        : DOTENV_SKYFLOW_CREDENTIALS;
+        : DOTENV.credentials;
+}
+
+/**
+ * @returns the names of the `.env` keys that earlier releases loaded into `process.env` and this one
+ * doesn't: every key but SKYFLOW_CREDENTIALS that the application hasn't set itself.
+ * @internal
+ */
+export function getUnloadedDotenvKeys(): string[] {
+    return DOTENV.otherKeys.filter((key) => process.env[key] === undefined).sort();
 }

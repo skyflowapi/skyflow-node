@@ -229,6 +229,7 @@ const logs = {
         CHECK_GUARDRAILS_REQUEST_REJECTED: "Check guardrails request resulted in failure.",
     },
     warnLogs: {
+        DOTENV_KEYS_NOT_LOADED: "The SDK no longer loads .env files into process.env. It reads only SKYFLOW_CREDENTIALS, so these keys are not set: %s1. If your app needs them, load the file yourself, for example with dotenv.config().",
         DEPRECATED_FILE_UPLOAD_CONSTRUCTOR: "[DEPRECATED] FileUploadRequest(table, skyflowId, columnName) is deprecated and will be removed in a future release. Use FileUploadRequest(table, columnName) with FileUploadOptions.setSkyflowId(skyflowId) instead.",
         DEPRECATED_FILE_UPLOAD_SKYFLOW_ID: "[DEPRECATED] Property 'skyflowId' of FileUploadRequest is deprecated and will be removed in an upcoming release. Use FileUploadOptions.setSkyflowId() instead.",
         DEPRECATED_SET_DOWNLOAD_URL: "[DEPRECATED] Method 'setDownloadURL()' is deprecated and will be removed in an upcoming release. Use 'setDownloadUrl()' instead.",

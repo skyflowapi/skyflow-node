@@ -67,4 +67,58 @@ describe('.env handling', () => {
         const { getEnvCredentials } = loadUtils();
         expect(getEnvCredentials()).toBeUndefined();
     });
+
+    describe('warning about .env keys that are no longer loaded', () => {
+        const loadClient = () => {
+            let client;
+            jest.isolateModules(() => {
+                const { BaseSkyflow } = require('../../src/skyflow/base');
+                client = class extends BaseSkyflow {
+                    constructor(logLevel) {
+                        super();
+                        this.initializeSkyflow({
+                            vaultConfigs: [{ vaultId: 'v', clusterId: 'c', credentials: { apiKey: `sky-ab123-${'a'.repeat(32)}` } }],
+                            logLevel,
+                        });
+                    }
+
+                    buildVaultEntry(config) {
+                        return { config };
+                    }
+                };
+            });
+            return client;
+        };
+        let warn;
+        beforeEach(() => {
+            warn = jest.spyOn(console, 'warn').mockImplementation(() => {});
+        });
+
+        test('names the missing keys once, without values, even when credentials are passed in code', () => {
+            process.env.APP_DB_URL = 'set-by-the-app';
+            const Client = loadClient();
+            new Client('WARN');
+            new Client('WARN');
+            expect(warn).toHaveBeenCalledTimes(1);
+            const message = warn.mock.calls[0][0];
+            expect(message).toContain('these keys are not set: HTTPS_PROXY, NODE_TLS_REJECT_UNAUTHORIZED.');
+            expect(message).not.toContain('APP_DB_URL');
+            expect(message).not.toContain('proxy.invalid');
+        });
+
+        test('stays quiet at the default log level, then warns once a client shows warnings', () => {
+            const Client = loadClient();
+            new Client(undefined);
+            expect(warn).not.toHaveBeenCalled();
+            new Client('WARN');
+            expect(warn).toHaveBeenCalledTimes(1);
+        });
+
+        test('says nothing when .env holds only SKYFLOW_CREDENTIALS', () => {
+            fs.writeFileSync(path.join(tmpDir, '.env'), 'SKYFLOW_CREDENTIALS={}');
+            const Client = loadClient();
+            new Client('WARN');
+            expect(warn).not.toHaveBeenCalled();
+        });
+    });
 });

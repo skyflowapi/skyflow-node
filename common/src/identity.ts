@@ -4,7 +4,7 @@ export interface SdkIdentity {
 }
 
 // Default identity = legacy product. Layers (skyvault/flowvault) override via setSdkIdentity().
-let current: SdkIdentity = { name: 'skyflow-node', version: '2.3.0' };
+let current: SdkIdentity = { name: 'skyflow-node', version: '2.2.2' };
 
 export function setSdkIdentity(id: SdkIdentity): void {
     current = { ...id };
