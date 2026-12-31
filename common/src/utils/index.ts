@@ -3,7 +3,7 @@ import { getSdkIdentity } from "../identity";
 import { generateBearerToken, generateBearerTokenFromCreds } from "../service-account";
 import type { BearerTokenOptions } from "../service-account";
 import Credentials, { ApiKeyCredentials, PathCredentials, StringCredentials, TokenCredentials } from "../config/credentials";
-import dotenv from "dotenv";
+import { getEnvCredentials } from "./env-credentials";
 import logs from "./logs";
 import os from 'os';
 import process from "process";
@@ -11,8 +11,6 @@ import SKYFLOW_ERROR_CODE from "../error/codes";
 import { isExpired } from "./jwt-utils";
 import { isValidAPIKey } from "../validations";
 import { StringKeyValueMapType } from "../types";
-
-dotenv.config();
 
 export const SDK = {
     METRICS_HEADER_KEY: "sky-metadata",
@@ -307,15 +305,16 @@ export async function getToken(credentials: Credentials, logLevel?: LogLevel): P
 export async function getBearerToken(credentials?: Credentials, logLevel?: LogLevel): Promise<AuthInfo> {
     try {
         // If no credentials and no environment variable, throw error
-        if (!credentials && process.env.SKYFLOW_CREDENTIALS === undefined) {
+        const envCredentials = credentials ? undefined : getEnvCredentials();
+        if (!credentials && envCredentials === undefined) {
             throw new SkyflowError(SKYFLOW_ERROR_CODE.EMPTY_CREDENTIALS);
         }
 
         // If credentials are missing but environment variable exists, use it
-        if (!credentials && process.env.SKYFLOW_CREDENTIALS) {
+        if (!credentials && envCredentials) {
             printLog(logs.infoLogs.USING_SKYFLOW_CREDENTIALS_ENV, MessageType.LOG, logLevel);
             credentials = {
-                credentialsString: process.env.SKYFLOW_CREDENTIALS
+                credentialsString: envCredentials
             } as StringCredentials;
         }
 

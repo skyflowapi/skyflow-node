@@ -30,16 +30,26 @@ export function stripExtension(fileName: string | null | undefined): string {
 }
 
 /**
+ * Reduces a server-supplied file type to lowercase letters, digits, `_` and `-`, so it can never add a
+ * path separator or `..` to the output file name.
+ * @internal
+ */
+export function sanitizeFileType(fileType: string | null | undefined): string {
+    return (fileType ?? "").toLowerCase().replace(/[^a-z0-9_-]/g, "");
+}
+
+/**
  * @param base the input file name without its extension
  * @returns `processed-<base>.<ext>`, or `processed-<type>-<base>.json` for entity outputs
  * @internal
  */
 export function outputFileName(base: string, output: FileOutput, used: Set<string>): string {
-    const type = output.processedFileType ?? "";
+    const type = sanitizeFileType(output.processedFileType);
     const entities = type.toUpperCase().includes(ENTITIES_TYPE);
+    const sanitizedExtension = sanitizeFileType(output.processedFileExtension);
     let extension: string;
-    if (output.processedFileExtension) {
-        extension = output.processedFileExtension.toLowerCase();
+    if (sanitizedExtension) {
+        extension = sanitizedExtension;
     } else if (entities) {
         extension = "json";
     } else {
@@ -47,14 +57,30 @@ export function outputFileName(base: string, output: FileOutput, used: Set<strin
     }
     // ENTITIES -> processed-entities-<base>, OBJECT_ENTITIES -> processed-object-entities-<base>
     const stem = entities
-        ? `${PROCESSED_FILE_NAME_PREFIX}${type.toLowerCase().replace(/_/g, "-")}-${base}`
+        ? `${PROCESSED_FILE_NAME_PREFIX}${type.replace(/_/g, "-")}-${base}`
         : `${PROCESSED_FILE_NAME_PREFIX}${base}`;
     let name = `${stem}.${extension}`;
     if (used.has(name)) {
-        name = `${stem}.${type.length === 0 ? String(used.size) : type.toLowerCase()}.${extension}`;
+        // Sanitizing can map distinct types to the same suffix (A/B, AB, A.B -> ab),
+        // so keep adding a counter until the name is unused.
+        const disambiguator = type.length === 0 ? String(used.size) : type;
+        name = `${stem}.${disambiguator}.${extension}`;
+        let suffix = 1;
+        while (used.has(name)) {
+            name = `${stem}.${disambiguator}.${suffix++}.${extension}`;
+        }
     }
     used.add(name);
     return name;
+}
+
+/**
+ * Creates or replaces the file, but fails rather than follow a symbolic link that already sits at the
+ * output name. O_NOFOLLOW is absent on Windows.
+ */
+function writeFileNoFollow(target: string, data: Buffer): Promise<void> {
+    const { O_WRONLY, O_CREAT, O_TRUNC, O_NOFOLLOW } = fs.constants;
+    return fs.promises.writeFile(target, data, { flag: O_WRONLY | O_CREAT | O_TRUNC | (O_NOFOLLOW ?? 0) });
 }
 
 function writeFailure(log: string, target: string, logLevel: LogLevel): SkyflowError {
@@ -102,8 +128,15 @@ export async function writeOutputs(
         }
         const name = outputFileName(base, output, used);
         const target = directory ? path.join(directory, name) : name;
+        // Backstop: never write anywhere but directly inside the output directory (or the working
+        // directory when none is set), whatever the response or input file name contained.
+        const root = path.resolve(directory ?? ".");
+        if (path.dirname(path.resolve(root, name)) !== root) {
+            printLog(parameterizedString(logs.errorLogs.OUTPUT_FILE_OUTSIDE_DIRECTORY, target), MessageType.ERROR, logLevel);
+            throw new SkyflowError(SKYFLOW_ERROR_CODE.FAILED_TO_WRITE_OUTPUT_FILE, [target]);
+        }
         try {
-            await fs.promises.writeFile(target, Buffer.from(output.processedFile, ENCODING_TYPE.BASE64));
+            await writeFileNoFollow(target, Buffer.from(output.processedFile, ENCODING_TYPE.BASE64));
         } catch (_e) {
             throw writeFailure(logs.errorLogs.OUTPUT_FILE_NOT_WRITTEN, target, logLevel);
         }

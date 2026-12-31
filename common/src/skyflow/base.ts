@@ -27,6 +27,7 @@ import {
 import SkyflowError from "../error";
 import SKYFLOW_ERROR_CODE from "../error/codes";
 import logs from "../utils/logs";
+import { getUnloadedDotenvKeys } from "../utils/env-credentials";
 import type Credentials from "../config/credentials";
 import type VaultConfig from "../config/vault";
 import type { SkyflowConfig } from "../types";
@@ -48,6 +49,24 @@ export interface BaseVaultClientLike {
 export interface BaseVaultEntry<TClient extends BaseVaultClientLike = BaseVaultClientLike> {
   config: VaultConfig;
   client: TClient;
+}
+
+let dotenvKeysChecked = false;
+
+/** Warns once per process, naming only the keys, when the app may rely on `.env` values the SDK used to load. */
+function warnAboutUnloadedDotenvKeys(logLevel: LogLevel): void {
+  if (dotenvKeysChecked || ![LogLevel.WARN, LogLevel.INFO, LogLevel.DEBUG].includes(logLevel)) {
+    return;
+  }
+  dotenvKeysChecked = true;
+  const keys = getUnloadedDotenvKeys();
+  if (keys.length > 0) {
+    printLog(
+      parameterizedString(logs.warnLogs.DOTENV_KEYS_NOT_LOADED, keys.join(", ")),
+      MessageType.WARN,
+      logLevel,
+    );
+  }
 }
 
 export abstract class BaseSkyflow<TEntry extends BaseVaultEntry> {
@@ -81,6 +100,8 @@ export abstract class BaseSkyflow<TEntry extends BaseVaultEntry> {
       MessageType.LOG,
       this.logLevel,
     );
+
+    warnAboutUnloadedDotenvKeys(this.logLevel);
 
     if (config?.skyflowCredentials) {
       validateSkyflowCredentials(config.skyflowCredentials);

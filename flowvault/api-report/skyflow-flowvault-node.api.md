@@ -1804,6 +1804,8 @@ export const logs: {
         DEIDENTIFY_FILE_REQUEST_REJECTED: string;
         OUTPUT_DIRECTORY_NOT_CREATED: string;
         OUTPUT_FILE_NOT_WRITTEN: string;
+        OUTPUT_FILE_OUTSIDE_DIRECTORY: string;
+        INVALID_UPLOAD_URL: string;
         REIDENTIFY_FILE_REQUEST_NULL: string;
         INVALID_DATA_SOURCE_IN_REIDENTIFY_FILE: string;
         INVALID_VALUE_IN_REIDENTIFY_FILE: string;
@@ -1817,6 +1819,7 @@ export const logs: {
         CHECK_GUARDRAILS_REQUEST_REJECTED: string;
     };
     warnLogs: {
+        DOTENV_KEYS_NOT_LOADED: string;
         DEPRECATED_FILE_UPLOAD_CONSTRUCTOR: string;
         DEPRECATED_FILE_UPLOAD_SKYFLOW_ID: string;
         DEPRECATED_SET_DOWNLOAD_URL: string;
